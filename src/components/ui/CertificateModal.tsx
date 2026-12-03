@@ -61,7 +61,7 @@ export function CertificateModal({ item, onClose }: CertificateModalProps) {
         }
       }}
     >
-      <div className="relative w-full max-w-4xl max-h-[92vh] flex flex-col bg-[#F4F3F0] border border-[#A88B65]/45 shadow-2xl overflow-hidden">
+      <div className="relative w-full max-w-4xl max-h-[92vh] rounded-2xl flex flex-col bg-[#F4F3F0] border border-[#A88B65]/45 shadow-2xl overflow-hidden">
         <div className="flex items-start justify-between gap-4 px-5 sm:px-6 py-4 bg-[#161513] text-[#FFFFFF] border-b border-[#A88B65]/25">
           <div>
             {item.credentialType ? (
@@ -85,14 +85,14 @@ export function CertificateModal({ item, onClose }: CertificateModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Close certificate preview"
-            className="inline-flex items-center justify-center w-10 h-10 shrink-0 border border-[#A88B65]/40 text-[#FFFFFF] hover:border-[#C6A477] hover:text-[#C6A477] transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center w-10 h-10 rounded-full shrink-0 border border-[#A88B65]/40 text-[#FFFFFF] hover:border-[#C6A477] hover:text-[#C6A477] transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" aria-hidden="true" />
           </button>
         </div>
 
         <div className="relative flex-1 overflow-auto bg-[#F4F3F0] p-4 sm:p-6 flex items-center justify-center">
-          <div className="relative w-full max-w-3xl aspect-[1.414/1] bg-[#FFFFFF] border border-[#D9D7D2] shadow-sm">
+          <div className="relative w-full max-w-3xl aspect-[1.414/1] rounded-xl overflow-hidden bg-[#FFFFFF] border border-[#D9D7D2] shadow-sm">
             <Image
               src={item.previewImage}
               alt={`${item.title} credential issued by ${item.issuer}`}
@@ -113,7 +113,7 @@ export function CertificateModal({ item, onClose }: CertificateModalProps) {
                 href={item.verificationUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-2 text-[11px] uppercase tracking-[0.18em] font-semibold bg-[#161513] text-[#FFFFFF] hover:bg-[#29241F] transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[11px] uppercase tracking-[0.18em] font-semibold bg-[#161513] text-[#FFFFFF] hover:bg-[#29241F] transition-colors"
               >
                 <span>Verify Credential</span>
                 <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -123,7 +123,7 @@ export function CertificateModal({ item, onClose }: CertificateModalProps) {
               href={item.documentPath}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-[11px] uppercase tracking-[0.18em] font-semibold border border-[#161513]/25 text-[#161513] hover:border-[#161513] transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[11px] uppercase tracking-[0.18em] font-semibold border border-[#161513]/25 text-[#161513] hover:border-[#161513] transition-colors"
             >
               <FileDown className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{item.isPdf ? "Open Original PDF" : "Open Full Image"}</span>

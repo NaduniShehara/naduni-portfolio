@@ -15,7 +15,7 @@ export function SkillsSection() {
   return (
     <section
       id="expertise"
-      className="bg-[#161513] text-[#FFFFFF] py-20 sm:py-24 border-b border-[#A88B65]/25"
+      className="bg-[#161513] text-[#FFFFFF] py-20 sm:py-28 border-b border-[#A88B65]/20"
     >
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
         <Reveal>
@@ -34,14 +34,14 @@ export function SkillsSection() {
 
             return (
               <Reveal key={group.id} delay={idx * 0.05} className="h-full">
-                <div className="h-full bg-[#29241F]/65 border border-[#49443D]/80 hover:border-[#C6A477] transition-colors duration-300 p-7 flex flex-col justify-between">
+                <div className="h-full rounded-xl bg-[#29241F]/55 border border-[#49443D]/70 hover:border-[#C6A477]/70 transition-colors duration-300 p-7 flex flex-col justify-between">
                   <div>
-                    <div className="flex items-start justify-between gap-4 pb-5 border-b border-[#49443D]/70">
+                    <div className="flex items-start justify-between gap-4 pb-5 border-b border-[#49443D]/55">
                       <span className="font-display font-bold text-5xl leading-none text-[#C6A477] tabular-nums">
                         {orderNum}
                       </span>
-                      <span className="w-10 h-10 flex items-center justify-center bg-[#161513] border border-[#A88B65]/35 text-[#C6A477]">
-                        <Icon className="w-5 h-5" aria-hidden="true" />
+                      <span className="w-10 h-10 rounded-full flex items-center justify-center bg-[#161513]/80 border border-[#A88B65]/30 text-[#C6A477]">
+                        <Icon className="w-4 h-4" aria-hidden="true" />
                       </span>
                     </div>
 
@@ -49,25 +49,25 @@ export function SkillsSection() {
                       {group.category}
                     </h3>
 
-                    <p className="mt-2.5 text-sm leading-relaxed text-[#D9D7D2]/90">
+                    <p className="mt-2.5 text-sm leading-relaxed text-[#D9D7D2]/85">
                       {group.subtitle}
                     </p>
 
-                    <ul className="mt-6 space-y-2.5">
+                    <ul className="mt-6 divide-y divide-[#49443D]/40">
                       {group.items.map((skill) => (
                         <li
                           key={skill.name}
-                          className="flex items-center gap-3 px-3 py-2.5 bg-[#161513]/80 border border-[#49443D]/60 text-sm text-[#F4F3F0]"
+                          className="flex items-center gap-3 py-2.5 first:pt-0 last:pb-0 text-sm text-[#F4F3F0]"
                         >
-                          <span className="w-6 h-6 shrink-0 flex items-center justify-center text-[#C6A477]">
+                          <span className="w-5 h-5 shrink-0 flex items-center justify-center text-[#C6A477]">
                             <TechLogo name={skill.name} className="w-4 h-4" />
                           </span>
-                          <span className="min-w-0 flex-1">
+                          <span className="min-w-0 flex-1 flex flex-wrap items-baseline justify-between gap-x-2">
                             <span className="font-medium text-[#FFFFFF]">
                               {skill.name}
                             </span>
                             {skill.descriptor ? (
-                              <span className="block text-[11px] text-[#C6A477]">
+                              <span className="text-[11px] text-[#C6A477]">
                                 {skill.descriptor}
                               </span>
                             ) : null}

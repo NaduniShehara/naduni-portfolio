@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowDown, ChevronDown, ShieldCheck } from "lucide-react";
+import { ChevronDown, ShieldCheck } from "lucide-react";
 import { researchData } from "@/data/research";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Reveal } from "@/components/ui/Reveal";
@@ -12,11 +12,11 @@ export function ResearchSection() {
   return (
     <section
       id="research"
-      className="bg-[#29241F] text-[#FFFFFF] py-20 sm:py-24 border-b border-[#A88B65]/25"
+      className="bg-[#29241F] text-[#FFFFFF] py-20 sm:py-28 border-b border-[#A88B65]/20"
     >
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* Left Narrative */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+          {/* Left Open Editorial Narrative */}
           <Reveal className="lg:col-span-7">
             <SectionHeading
               eyebrow="Academic Exploration"
@@ -24,21 +24,21 @@ export function ResearchSection() {
               theme="dark"
             />
 
-            <div className="mt-6 inline-flex items-center gap-2.5 px-3.5 py-1.5 border border-[#C6A477]/45 bg-[#161513]/70 text-[11px] uppercase tracking-[0.2em] font-semibold text-[#C6A477]">
+            <div className="mt-6 inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[#C6A477]/40 bg-[#161513]/60 text-[11px] uppercase tracking-[0.2em] font-semibold text-[#C6A477]">
               <ShieldCheck className="w-4 h-4" aria-hidden="true" />
               <span>{researchData.status}</span>
             </div>
 
-            <h3 className="mt-5 font-serif text-2xl sm:text-[1.85rem] font-medium leading-[1.28] text-[#FFFFFF]">
+            <h3 className="mt-6 font-serif text-2xl sm:text-[1.9rem] font-medium leading-[1.3] text-[#FFFFFF]">
               {researchData.title}
             </h3>
 
-            <p className="mt-4 text-[15.5px] sm:text-base leading-[1.75] text-[#D9D7D2]">
+            <p className="mt-4 text-[15.5px] sm:text-base leading-[1.8] text-[#D9D7D2]">
               {researchData.paragraphs[0]}
             </p>
 
             {expanded ? (
-              <p className="mt-4 text-[15.5px] sm:text-base leading-[1.75] text-[#D9D7D2]">
+              <p className="mt-4 text-[15.5px] sm:text-base leading-[1.8] text-[#D9D7D2]">
                 {researchData.paragraphs[1]}
               </p>
             ) : null}
@@ -56,22 +56,23 @@ export function ResearchSection() {
                     : "Read Experimental Evaluation Scope"}
                 </span>
                 <ChevronDown
-                  className={`w-4 h-4 transition-transform ${expanded ? "rotate-180" : ""
-                    }`}
+                  className={`w-4 h-4 transition-transform ${
+                    expanded ? "rotate-180" : ""
+                  }`}
                   aria-hidden="true"
                 />
               </button>
             ) : null}
 
-            <div className="mt-7 pt-6 border-t border-[#A88B65]/25">
-              <p className="text-[11px] uppercase tracking-[0.22em] font-semibold text-[#C6A477] mb-3">
+            <div className="mt-8 pt-6 border-t border-[#A88B65]/20">
+              <p className="text-[11px] uppercase tracking-[0.22em] font-semibold text-[#C6A477] mb-3.5">
                 Research Technologies
               </p>
               <ul className="flex flex-wrap gap-2">
                 {researchData.technologies.map((tech) => (
                   <li
                     key={tech}
-                    className="px-3.5 py-1.5 text-xs font-medium bg-[#161513] text-[#F4F3F0] border border-[#A88B65]/35"
+                    className="px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#161513]/85 text-[#F4F3F0] border border-[#A88B65]/30"
                   >
                     {tech}
                   </li>
@@ -80,49 +81,39 @@ export function ResearchSection() {
             </div>
           </Reveal>
 
-          {/* Right Conceptual Architecture Diagram */}
+          {/* Right Proposed Conceptual Architecture Panel (Minimal Connected Nodes) */}
           <Reveal
             delay={0.08}
-            className="lg:col-span-5 bg-[#161513] border border-[#A88B65]/35 p-6 sm:p-8"
+            className="lg:col-span-5 rounded-2xl bg-[#161513]/90 border border-[#A88B65]/25 p-7 sm:p-8 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.65)]"
           >
-            <div className="pb-4 border-b border-[#49443D]/70 flex items-center justify-between">
-              <p className="text-[11px] uppercase tracking-[0.22em] font-semibold text-[#C6A477]">
-                Conceptual Architecture
+            <div className="pb-4 border-b border-[#49443D]/60 flex items-center justify-between gap-2">
+              <p className="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#C6A477]">
+                Proposed Conceptual Framework
               </p>
-              <span className="text-[10px] uppercase tracking-[0.18em] text-[#D9D7D2]">
+              <span className="text-[10px] uppercase tracking-[0.18em] text-[#D9D7D2]/80">
                 Ongoing Study
               </span>
             </div>
 
-            <div className="mt-5 space-y-2.5">
-              {researchData.conceptualLayers.map((layer, index) => (
-                <div key={layer.step}>
-                  <div className="p-4 bg-[#29241F]/70 border border-[#A88B65]/30">
-                    <div className="flex items-center justify-between gap-3">
-                      <span className="text-sm font-semibold text-[#FFFFFF]">
-                        {layer.title}
-                      </span>
-                      <span className="font-display font-bold text-lg text-[#C6A477] tabular-nums">
-                        {layer.step}
-                      </span>
-                    </div>
-                    <p className="mt-1 text-xs leading-relaxed text-[#D9D7D2]/90">
+            <ol className="relative mt-6 space-y-6 before:content-[''] before:absolute before:left-[15px] before:top-3 before:bottom-3 before:w-px before:bg-[#A88B65]/35">
+              {researchData.conceptualLayers.map((layer) => (
+                <li key={layer.step} className="relative flex items-start gap-4">
+                  <span className="relative z-10 w-8 h-8 rounded-full shrink-0 flex items-center justify-center bg-[#29241F] border border-[#C6A477]/55 font-display font-bold text-sm text-[#C6A477] tabular-nums">
+                    {layer.step}
+                  </span>
+                  <div className="pt-0.5">
+                    <h4 className="text-sm font-semibold text-[#FFFFFF]">
+                      {layer.title}
+                    </h4>
+                    <p className="mt-1 text-xs leading-relaxed text-[#D9D7D2]/85">
                       {layer.detail}
                     </p>
                   </div>
-                  {index < researchData.conceptualLayers.length - 1 ? (
-                    <div
-                      aria-hidden="true"
-                      className="flex justify-center py-1 text-[#C6A477]"
-                    >
-                      <ArrowDown className="w-4 h-4" />
-                    </div>
-                  ) : null}
-                </div>
+                </li>
               ))}
-            </div>
+            </ol>
 
-            <p className="mt-5 pt-4 border-t border-[#49443D]/70 text-[11px] leading-relaxed text-[#D9D7D2]/80">
+            <p className="mt-7 pt-4 border-t border-[#49443D]/60 text-[11px] leading-relaxed text-[#D9D7D2]/75">
               Evaluated with synthetic organizational data in controlled
               experimental scenarios. No completed validation or published
               results claimed.

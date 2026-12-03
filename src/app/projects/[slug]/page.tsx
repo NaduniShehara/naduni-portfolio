@@ -91,8 +91,8 @@ export default async function ProjectDetailPage({
               <span>Back to Portfolio</span>
             </Link>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[10px] uppercase tracking-[0.22em] font-semibold border border-[#A88B65]/45 text-[#C6A477]">
+            <div className="mt-7 flex flex-wrap items-center gap-2.5">
+              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[10px] uppercase tracking-[0.22em] font-semibold border border-[#A88B65]/45 text-[#C6A477]">
                 {project.isGroupProject ? (
                   <Users className="w-3.5 h-3.5" aria-hidden="true" />
                 ) : (
@@ -100,7 +100,7 @@ export default async function ProjectDetailPage({
                 )}
                 <span>{project.type}</span>
               </span>
-              <span className="px-3.5 py-1.5 text-[10px] uppercase tracking-[0.22em] font-semibold bg-[#29241F] text-[#F4F3F0] border border-[#A88B65]/30">
+              <span className="px-3.5 py-1.5 rounded-full text-[10px] uppercase tracking-[0.22em] font-semibold bg-[#29241F] text-[#F4F3F0] border border-[#A88B65]/30">
                 {project.isGroupProject
                   ? "Collaborative Group Project"
                   : "Independent Project"}
@@ -130,7 +130,7 @@ export default async function ProjectDetailPage({
                   href={project.demoLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 px-6 py-3.5 text-xs uppercase tracking-[0.2em] font-semibold bg-[#C6A477] text-[#161513] hover:bg-[#FFFFFF] transition-colors"
+                  className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full text-xs uppercase tracking-[0.2em] font-semibold bg-[#C6A477] text-[#161513] hover:bg-[#FFFFFF] transition-colors"
                 >
                   <span>View Project Demo</span>
                   <ExternalLink className="w-4 h-4" aria-hidden="true" />
@@ -143,7 +143,7 @@ export default async function ProjectDetailPage({
                   href={repo.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3.5 text-xs uppercase tracking-[0.18em] font-semibold border border-[#A88B65]/50 text-[#FFFFFF] hover:border-[#C6A477] hover:text-[#C6A477] transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full text-xs uppercase tracking-[0.18em] font-semibold border border-[#A88B65]/50 text-[#FFFFFF] hover:border-[#C6A477] hover:text-[#C6A477] transition-colors"
                 >
                   <GitHubIcon className="w-4 h-4" />
                   <span>{repo.label}</span>
@@ -167,20 +167,20 @@ export default async function ProjectDetailPage({
         <section className="py-16 sm:py-20">
           <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12 space-y-12">
             {/* Overview & Technology Stack */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 pb-12 border-b border-[#D9D7D2]">
-              <div className="lg:col-span-7 bg-[#FFFFFF] border border-[#D9D7D2] p-7 sm:p-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-[#D9D7D2]">
+              <div className="lg:col-span-7 py-2">
                 <p className="text-[11px] uppercase tracking-[0.24em] text-[#6E5637] font-semibold">
                   Project Overview
                 </p>
                 <h2 className="mt-2 font-display font-bold uppercase text-3xl text-[#161513]">
                   Architecture & Purpose
                 </h2>
-                <p className="mt-4 text-[15.5px] sm:text-base leading-[1.8] text-[#49443D]">
+                <p className="mt-4 text-[15.5px] sm:text-base leading-[1.82] text-[#49443D]">
                   {project.overview}
                 </p>
               </div>
 
-              <div className="lg:col-span-5 bg-[#29241F] text-[#FFFFFF] border border-[#A88B65]/30 p-7 sm:p-8">
+              <div className="lg:col-span-5 rounded-xl bg-[#29241F] text-[#FFFFFF] border border-[#A88B65]/30 p-7 sm:p-8 shadow-sm">
                 <p className="text-[11px] uppercase tracking-[0.22em] text-[#C6A477] font-semibold">
                   Technology Stack
                 </p>
@@ -188,7 +188,7 @@ export default async function ProjectDetailPage({
                   {project.techStack.map((tech) => (
                     <li
                       key={tech}
-                      className="px-3 py-1.5 text-xs font-medium bg-[#161513] text-[#F4F3F0] border border-[#A88B65]/30"
+                      className="px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#161513] text-[#F4F3F0] border border-[#A88B65]/30"
                     >
                       {tech}
                     </li>
@@ -199,7 +199,7 @@ export default async function ProjectDetailPage({
 
             {/* Problem & Solution */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              <div className="bg-[#FFFFFF] border border-[#D9D7D2] p-7 sm:p-8">
+              <div className="rounded-xl bg-[#FFFFFF] border border-[#D9D7D2]/80 p-7 sm:p-8 shadow-xs">
                 <p className="text-[11px] uppercase tracking-[0.22em] text-[#6E5637] font-semibold">
                   01 · Problem
                 </p>
@@ -211,7 +211,7 @@ export default async function ProjectDetailPage({
                 </p>
               </div>
 
-              <div className="bg-[#FFFFFF] border border-[#D9D7D2] p-7 sm:p-8">
+              <div className="rounded-xl bg-[#FFFFFF] border border-[#D9D7D2]/80 p-7 sm:p-8 shadow-xs">
                 <p className="text-[11px] uppercase tracking-[0.22em] text-[#6E5637] font-semibold">
                   02 · Solution
                 </p>
@@ -230,7 +230,7 @@ export default async function ProjectDetailPage({
                 className={`${project.technicalHighlights?.length
                     ? "lg:col-span-7"
                     : "lg:col-span-12"
-                  } bg-[#FFFFFF] border border-[#D9D7D2] p-7 sm:p-8`}
+                  } rounded-xl bg-[#FFFFFF] border border-[#D9D7D2]/80 p-7 sm:p-8 shadow-xs`}
               >
                 <div className="flex items-center gap-2.5 text-[11px] uppercase tracking-[0.22em] text-[#6E5637] font-semibold">
                   <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
@@ -244,7 +244,7 @@ export default async function ProjectDetailPage({
                     >
                       <span
                         aria-hidden="true"
-                        className="mt-2 w-1.5 h-1.5 bg-[#6E5637] shrink-0"
+                        className="mt-2 w-1.5 h-1.5 rounded-full bg-[#6E5637] shrink-0"
                       />
                       <span>{feature}</span>
                     </li>
@@ -253,7 +253,7 @@ export default async function ProjectDetailPage({
               </div>
 
               {project.technicalHighlights?.length ? (
-                <div className="lg:col-span-5 bg-[#161513] text-[#FFFFFF] p-7 sm:p-8 border border-[#A88B65]/30">
+                <div className="lg:col-span-5 rounded-xl bg-[#161513] text-[#FFFFFF] p-7 sm:p-8 border border-[#A88B65]/30">
                   <div className="flex items-center gap-2.5 text-[11px] uppercase tracking-[0.22em] text-[#C6A477] font-semibold">
                     <Layers className="w-4 h-4" aria-hidden="true" />
                     <span>Technical Highlights</span>
@@ -262,11 +262,11 @@ export default async function ProjectDetailPage({
                     {project.technicalHighlights.map((highlight) => (
                       <li
                         key={highlight}
-                        className="flex items-start gap-2.5 text-sm text-[#F4F3F0] pb-3 border-b border-[#49443D]/60 last:border-b-0 last:pb-0"
+                        className="flex items-start gap-2.5 text-sm text-[#F4F3F0] pb-3 border-b border-[#49443D]/50 last:border-b-0 last:pb-0"
                       >
                         <span
                           aria-hidden="true"
-                          className="mt-2 w-1.5 h-1.5 bg-[#C6A477] shrink-0"
+                          className="mt-2 w-1.5 h-1.5 rounded-full bg-[#C6A477] shrink-0"
                         />
                         <span>{highlight}</span>
                       </li>
@@ -291,9 +291,9 @@ export default async function ProjectDetailPage({
               </div>
             ) : null}
 
-            {/* Lessons Learned */}
+            {/* Lessons Learned — Open Editorial Block */}
             {project.challengesAndLessons.length ? (
-              <div className="bg-[#FFFFFF] border border-[#D9D7D2] p-7 sm:p-9">
+              <div className="pt-4 border-t border-[#D9D7D2]">
                 <div className="flex items-center gap-2.5 text-[11px] uppercase tracking-[0.22em] text-[#6E5637] font-semibold">
                   <Lightbulb className="w-4 h-4" aria-hidden="true" />
                   <span>Engineering Reflections</span>
@@ -301,13 +301,13 @@ export default async function ProjectDetailPage({
                 <h2 className="mt-2 font-display font-bold uppercase text-3xl text-[#161513]">
                   Lessons Learned
                 </h2>
-                <ul className="mt-5 space-y-3.5">
+                <ul className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
                   {project.challengesAndLessons.map((lesson, idx) => (
                     <li
                       key={idx}
-                      className="flex items-start gap-4 text-[15px] leading-relaxed text-[#49443D]"
+                      className="flex flex-col gap-2 pt-4 border-t border-[#A88B65]/45 text-[15px] leading-relaxed text-[#49443D]"
                     >
-                      <span className="font-display font-bold text-lg text-[#6E5637] tabular-nums shrink-0">
+                      <span className="font-display font-bold text-2xl text-[#6E5637] tabular-nums">
                         0{idx + 1}
                       </span>
                       <span>{lesson}</span>
@@ -330,7 +330,7 @@ export default async function ProjectDetailPage({
                 </div>
                 <Link
                   href="/#work"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 text-xs uppercase tracking-[0.18em] font-semibold border border-[#161513]/25 text-[#161513] hover:border-[#161513] transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.18em] font-semibold border border-[#161513]/25 text-[#161513] hover:border-[#161513] transition-colors"
                 >
                   <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                   <span>Back to Portfolio</span>
@@ -342,7 +342,7 @@ export default async function ProjectDetailPage({
                   <Link
                     key={rel.slug}
                     href={`/projects/${rel.slug}`}
-                    className="group bg-[#FFFFFF] border border-[#D9D7D2] hover:border-[#A88B65] transition-colors flex flex-col sm:flex-row overflow-hidden"
+                    className="group rounded-xl bg-[#FFFFFF] border border-[#D9D7D2]/80 hover:border-[#A88B65] shadow-xs transition-colors flex flex-col sm:flex-row overflow-hidden"
                   >
                     <div className="relative sm:w-44 aspect-[16/10] sm:aspect-auto shrink-0 bg-[#161513]">
                       <Image

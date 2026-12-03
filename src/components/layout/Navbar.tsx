@@ -114,7 +114,7 @@ export function Navbar({ cv }: { cv: CvAvailability }) {
           <CvActions cv={cv} variant="navbar" />
           <Link
             href="/#contact"
-            className="px-4 py-2 text-[11px] uppercase tracking-[0.18em] font-semibold border border-[#A88B65]/50 text-[#F4F3F0] hover:border-[#C6A477] hover:text-[#C6A477] transition-colors"
+            className="px-5 py-2 rounded-full text-[11px] uppercase tracking-[0.18em] font-semibold border border-[#A88B65]/50 text-[#F4F3F0] hover:border-[#C6A477] hover:bg-[#29241F] hover:text-[#C6A477] transition-all duration-200"
           >
             Hire / Connect
           </Link>
@@ -126,7 +126,7 @@ export function Navbar({ cv }: { cv: CvAvailability }) {
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          className="md:hidden inline-flex items-center justify-center w-10 h-10 border border-[#A88B65]/40 text-[#FFFFFF] hover:border-[#C6A477] transition-colors cursor-pointer"
+          className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-lg border border-[#A88B65]/40 text-[#FFFFFF] hover:border-[#C6A477] transition-colors cursor-pointer"
         >
           {mobileOpen ? (
             <X className="w-5 h-5" aria-hidden="true" />

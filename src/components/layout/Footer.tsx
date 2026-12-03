@@ -63,7 +63,7 @@ export function Footer() {
             <a
               href={`mailto:${profileData.social.email}`}
               aria-label="Send email to N.S Jayathilake"
-              className="inline-flex items-center justify-center w-9 h-9 border border-[#A88B65]/35 text-[#F4F3F0] hover:border-[#C6A477] hover:text-[#C6A477] transition-colors"
+              className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#A88B65]/35 text-[#F4F3F0] hover:border-[#C6A477] hover:text-[#C6A477] transition-colors"
             >
               <Mail className="w-4 h-4" aria-hidden="true" />
             </a>
@@ -72,7 +72,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub profile"
-              className="inline-flex items-center justify-center w-9 h-9 border border-[#A88B65]/35 text-[#F4F3F0] hover:border-[#C6A477] hover:text-[#C6A477] transition-colors"
+              className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#A88B65]/35 text-[#F4F3F0] hover:border-[#C6A477] hover:text-[#C6A477] transition-colors"
             >
               <GitHubIcon className="w-4 h-4" />
             </a>
@@ -81,14 +81,14 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn profile"
-              className="inline-flex items-center justify-center w-9 h-9 border border-[#A88B65]/35 text-[#F4F3F0] hover:border-[#C6A477] hover:text-[#C6A477] transition-colors"
+              className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#A88B65]/35 text-[#F4F3F0] hover:border-[#C6A477] hover:text-[#C6A477] transition-colors"
             >
               <LinkedInIcon className="w-4 h-4" />
             </a>
             <button
               type="button"
               onClick={scrollToTop}
-              className="ml-2 inline-flex items-center gap-1.5 px-3.5 py-2 text-[11px] uppercase tracking-[0.18em] font-semibold border border-[#A88B65]/40 text-[#C6A477] hover:border-[#C6A477] hover:text-[#FFFFFF] transition-colors cursor-pointer"
+              className="ml-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[11px] uppercase tracking-[0.18em] font-semibold border border-[#A88B65]/40 text-[#C6A477] hover:border-[#C6A477] hover:text-[#FFFFFF] transition-colors cursor-pointer"
             >
               <span>Top</span>
               <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />

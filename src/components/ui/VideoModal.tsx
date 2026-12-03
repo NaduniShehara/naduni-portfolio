@@ -63,8 +63,8 @@ export function VideoModal({
         }
       }}
     >
-      <div className="relative w-full max-w-5xl bg-[#161513] border border-[#A88B65]/40 shadow-2xl">
-        <div className="flex items-center justify-between gap-4 px-5 py-4 border-b border-[#A88B65]/25 bg-[#29241F]">
+      <div className="relative w-full max-w-5xl rounded-2xl overflow-hidden bg-[#161513] border border-[#A88B65]/35 shadow-2xl">
+        <div className="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 border-b border-[#A88B65]/25 bg-[#29241F]">
           <div>
             <p className="text-[10px] uppercase tracking-[0.24em] font-semibold text-[#C6A477]">
               Project Demonstration
@@ -81,7 +81,7 @@ export function VideoModal({
             type="button"
             onClick={onClose}
             aria-label="Close video modal"
-            className="inline-flex items-center justify-center w-10 h-10 border border-[#A88B65]/40 text-[#FFFFFF] hover:border-[#C6A477] hover:text-[#C6A477] transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#A88B65]/40 text-[#FFFFFF] hover:border-[#C6A477] hover:text-[#C6A477] transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" aria-hidden="true" />
           </button>

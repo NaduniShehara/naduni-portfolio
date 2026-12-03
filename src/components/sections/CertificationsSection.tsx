@@ -18,7 +18,7 @@ export function CertificationsSection() {
   return (
     <section
       id="certifications"
-      className="bg-[#F4F3F0] text-[#242424] py-20 sm:py-24 border-b border-[#D9D7D2]"
+      className="bg-[#F4F3F0] text-[#242424] py-20 sm:py-28 border-b border-[#D9D7D2]"
     >
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
         <Reveal>
@@ -30,12 +30,12 @@ export function CertificationsSection() {
           />
         </Reveal>
 
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
           {certificationsData.map((cert, index) => (
             <Reveal
               key={cert.id}
               delay={index * 0.04}
-              className="bg-[#FFFFFF] border border-[#D9D7D2] hover:border-[#A88B65] transition-colors flex flex-col justify-between group"
+              className="rounded-xl overflow-hidden bg-[#FFFFFF] border border-[#D9D7D2]/80 shadow-[0_10px_28px_-16px_rgba(22,21,19,0.08)] hover:border-[#A88B65]/70 hover:shadow-[0_16px_36px_-16px_rgba(22,21,19,0.13)] transition-all duration-300 flex flex-col justify-between group"
             >
               <div>
                 <button
@@ -54,28 +54,28 @@ export function CertificationsSection() {
                     })
                   }
                   aria-label={`Preview ${cert.title} certificate`}
-                  className="relative block w-full aspect-[16/10] bg-[#F4F3F0] overflow-hidden border-b border-[#D9D7D2] cursor-pointer"
+                  className="relative block w-full aspect-[16/10] bg-[#F4F3F0]/75 overflow-hidden border-b border-[#D9D7D2]/70 cursor-pointer"
                 >
                   <Image
                     src={cert.previewImage}
                     alt={`${cert.title} certificate issued by ${cert.issuer}`}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                    className="object-contain p-2.5 transition-transform duration-300 group-hover:scale-[1.02]"
+                    className="object-contain p-3 transition-transform duration-300 group-hover:scale-[1.02]"
                   />
                 </button>
 
-                <div className="p-5 sm:p-6">
+                <div className="p-6">
                   <div className="flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-[#6E5637] font-semibold">
                     <Award className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                     <span>{cert.credentialType}</span>
                   </div>
 
-                  <h3 className="mt-2 font-display font-bold uppercase text-2xl tracking-[-0.01em] leading-tight text-[#161513]">
+                  <h3 className="mt-2.5 font-display font-bold uppercase text-2xl tracking-[-0.01em] leading-tight text-[#161513]">
                     {cert.title}
                   </h3>
 
-                  <div className="mt-2.5 space-y-0.5 text-xs text-[#49443D]">
+                  <div className="mt-3 space-y-0.5 text-xs text-[#49443D]">
                     <p className="font-semibold text-[#242424]">{cert.issuer}</p>
                     <p>Issued {cert.issueDate}</p>
                     {cert.certificateId ? (
@@ -87,7 +87,7 @@ export function CertificationsSection() {
                 </div>
               </div>
 
-              <div className="px-5 sm:px-6 pb-5 pt-3 border-t border-[#D9D7D2]/70 flex flex-wrap items-center gap-2.5">
+              <div className="px-6 pb-6 pt-3 flex flex-wrap items-center gap-2.5">
                 <button
                   type="button"
                   onClick={() =>
@@ -103,7 +103,7 @@ export function CertificationsSection() {
                       isPdf: cert.isPdf,
                     })
                   }
-                  className="inline-flex items-center gap-1.5 px-4 py-2 text-[11px] uppercase tracking-[0.18em] font-semibold bg-[#161513] text-[#FFFFFF] hover:bg-[#29241F] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[11px] uppercase tracking-[0.16em] font-semibold bg-[#161513] text-[#FFFFFF] hover:bg-[#29241F] transition-colors cursor-pointer"
                 >
                   <Eye className="w-3.5 h-3.5" aria-hidden="true" />
                   <span>View Certificate</span>
@@ -114,7 +114,7 @@ export function CertificationsSection() {
                     href={cert.verificationUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 text-[11px] uppercase tracking-[0.18em] font-semibold border border-[#161513]/25 text-[#161513] hover:border-[#161513] transition-colors"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[11px] uppercase tracking-[0.16em] font-semibold border border-[#D9D7D2] text-[#161513] hover:border-[#161513] transition-colors"
                   >
                     <span>Verify Credential</span>
                     <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
