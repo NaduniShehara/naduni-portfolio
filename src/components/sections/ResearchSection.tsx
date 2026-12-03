@@ -56,9 +56,8 @@ export function ResearchSection() {
                     : "Read Experimental Evaluation Scope"}
                 </span>
                 <ChevronDown
-                  className={`w-4 h-4 transition-transform ${
-                    expanded ? "rotate-180" : ""
-                  }`}
+                  className={`w-4 h-4 transition-transform ${expanded ? "rotate-180" : ""
+                    }`}
                   aria-hidden="true"
                 />
               </button>

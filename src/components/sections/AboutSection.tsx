@@ -91,7 +91,7 @@ export function AboutSection({ cv }: { cv: CvAvailability }) {
             </div>
 
             <div className="mt-9 pt-7 border-t border-[#D9D7D2] flex flex-wrap items-center justify-between gap-5">
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 <a
                   href={profileData.social.github}
                   target="_blank"

@@ -66,11 +66,10 @@ export function Navbar({ cv }: { cv: CvAvailability }) {
 
   return (
     <header
-      className={`sticky top-0 z-40 transition-colors duration-300 border-b ${
-        scrolled
+      className={`sticky top-0 z-40 transition-colors duration-300 border-b ${scrolled
           ? "bg-[#161513]/95 backdrop-blur-md border-[#A88B65]/25"
           : "bg-[#161513] border-[#A88B65]/15"
-      }`}
+        }`}
     >
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12 h-[72px] flex items-center justify-between gap-6">
         <Link
@@ -95,18 +94,16 @@ export function Navbar({ cv }: { cv: CvAvailability }) {
               <Link
                 key={item.id}
                 href={item.href}
-                className={`relative text-[11px] uppercase tracking-[0.2em] font-medium transition-colors py-1.5 ${
-                  isActive
+                className={`relative text-[11px] uppercase tracking-[0.2em] font-medium transition-colors py-1.5 ${isActive
                     ? "text-[#C6A477]"
                     : "text-[#F4F3F0]/85 hover:text-[#FFFFFF]"
-                }`}
+                  }`}
               >
                 <span>{item.label}</span>
                 <span
                   aria-hidden="true"
-                  className={`absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-[#C6A477] transition-transform duration-200 origin-left ${
-                    isActive ? "scale-x-100" : "scale-x-0"
-                  }`}
+                  className={`absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-[#C6A477] transition-transform duration-200 origin-left ${isActive ? "scale-x-100" : "scale-x-0"
+                    }`}
                 />
               </Link>
             );

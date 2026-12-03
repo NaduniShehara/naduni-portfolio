@@ -227,11 +227,10 @@ export default async function ProjectDetailPage({
             {/* Key Features & Technical Highlights */}
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
               <div
-                className={`${
-                  project.technicalHighlights?.length
+                className={`${project.technicalHighlights?.length
                     ? "lg:col-span-7"
                     : "lg:col-span-12"
-                } bg-[#FFFFFF] border border-[#D9D7D2] p-7 sm:p-8`}
+                  } bg-[#FFFFFF] border border-[#D9D7D2] p-7 sm:p-8`}
               >
                 <div className="flex items-center gap-2.5 text-[11px] uppercase tracking-[0.22em] text-[#6E5637] font-semibold">
                   <CheckCircle2 className="w-4 h-4" aria-hidden="true" />

@@ -115,14 +115,14 @@ export function ProjectGallery({ items }: { items: GalleryItem[] }) {
               type="button"
               onClick={() => setActiveImage(item)}
               aria-label={`Inspect ${item.caption}`}
-              className="relative aspect-[4/3] w-full bg-[#EFEFEC] overflow-hidden cursor-pointer group"
+              className="relative aspect-[4/3] w-full bg-[#F4F3F0] overflow-hidden cursor-pointer group"
             >
               <Image
                 src={item.src}
                 alt={item.alt}
                 fill
                 sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                className="object-contain p-2 transition-transform duration-300 group-hover:scale-[1.03]"
               />
             </button>
             <figcaption className="p-4 text-xs leading-relaxed text-[#48453F] border-t border-[#191917]/10">
