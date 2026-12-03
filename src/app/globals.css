@@ -1,26 +1,66 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-luxury-black: #161513;
+  --color-dark-espresso: #29241F;
+  --color-warm-charcoal: #49443D;
+  --color-antique-gold: #A88B65;
+  --color-luxury-bronze: #C6A477;
+  --color-bronze-ink: #6E5637;
+  --color-silver-grey: #D9D7D2;
+  --color-off-white: #F4F3F0;
+  --color-pure-white: #FFFFFF;
+  --color-text-black: #242424;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-obsidian: var(--color-luxury-black);
+  --color-espresso: var(--color-dark-espresso);
+  --color-charcoal: var(--color-warm-charcoal);
+  --color-antique-gold: var(--color-antique-gold);
+  --color-champagne: var(--color-luxury-bronze);
+  --color-silver-grey: var(--color-silver-grey);
+  --color-off-white: var(--color-off-white);
+  --color-pure-white: var(--color-pure-white);
+  --color-text-black: var(--color-text-black);
+
+  --font-display: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-off-white);
+  color: var(--color-text-black);
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: #C6A477;
+  color: #161513;
+}
+
+:focus-visible {
+  outline: 2px solid #C6A477;
+  outline-offset: 3px;
+}
+
+.editorial-grid-rule {
+  background-image: linear-gradient(
+    to right,
+    rgba(168, 139, 101, 0.12) 1px,
+    transparent 1px
+  );
+  background-size: 25% 100%;
 }
