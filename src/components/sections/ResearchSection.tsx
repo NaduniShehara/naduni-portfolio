@@ -19,26 +19,26 @@ export function ResearchSection() {
           {/* Left Open Editorial Narrative */}
           <Reveal className="lg:col-span-7">
             <SectionHeading
-              eyebrow="Academic Exploration"
+              eyebrow="Ongoing Research"
               title={researchData.sectionTitle}
               theme="dark"
             />
 
-            <div className="mt-6 inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-[#C6A477]/40 bg-[#161513]/60 text-[11px] uppercase tracking-[0.2em] font-semibold text-[#C6A477]">
+            <div className="mt-5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-md border border-[#C6A477]/35 bg-[#161513]/75 text-xs font-semibold text-[#C6A477]">
               <ShieldCheck className="w-4 h-4" aria-hidden="true" />
               <span>{researchData.status}</span>
             </div>
 
-            <h3 className="mt-6 font-serif text-2xl sm:text-[1.9rem] font-medium leading-[1.3] text-[#FFFFFF]">
+            <h3 className="mt-5 font-display font-bold text-[1.35rem] sm:text-[1.55rem] tracking-[-0.02em] leading-[1.3] text-[#FFFFFF]">
               {researchData.title}
             </h3>
 
-            <p className="mt-4 text-[15.5px] sm:text-base leading-[1.8] text-[#D9D7D2]">
+            <p className="mt-4 text-[15.5px] sm:text-[16.5px] leading-[1.75] text-[#D9D7D2]">
               {researchData.paragraphs[0]}
             </p>
 
             {expanded ? (
-              <p className="mt-4 text-[15.5px] sm:text-base leading-[1.8] text-[#D9D7D2]">
+              <p className="mt-4 text-[15.5px] sm:text-[16.5px] leading-[1.75] text-[#D9D7D2]">
                 {researchData.paragraphs[1]}
               </p>
             ) : null}
@@ -48,7 +48,7 @@ export function ResearchSection() {
                 type="button"
                 onClick={() => setExpanded((prev) => !prev)}
                 aria-expanded={expanded}
-                className="mt-4 inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-semibold text-[#C6A477] hover:text-[#FFFFFF] transition-colors cursor-pointer"
+                className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-[#C6A477] hover:text-[#FFFFFF] transition-colors cursor-pointer"
               >
                 <span>
                   {expanded
@@ -65,14 +65,14 @@ export function ResearchSection() {
             ) : null}
 
             <div className="mt-8 pt-6 border-t border-[#A88B65]/20">
-              <p className="text-[11px] uppercase tracking-[0.22em] font-semibold text-[#C6A477] mb-3.5">
+              <p className="text-[13px] font-semibold text-[#C6A477] mb-3.5">
                 Research Technologies
               </p>
               <ul className="flex flex-wrap gap-2">
                 {researchData.technologies.map((tech) => (
                   <li
                     key={tech}
-                    className="px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#161513]/85 text-[#F4F3F0] border border-[#A88B65]/30"
+                    className="px-3 py-1.5 rounded-md text-[13px] font-medium bg-[#161513]/90 text-[#FFFFFF] border border-[#A88B65]/35"
                   >
                     {tech}
                   </li>
@@ -81,31 +81,31 @@ export function ResearchSection() {
             </div>
           </Reveal>
 
-          {/* Right Proposed Conceptual Architecture Panel (Minimal Connected Nodes) */}
+          {/* Right Proposed Conceptual Architecture Panel */}
           <Reveal
             delay={0.08}
-            className="lg:col-span-5 rounded-2xl bg-[#161513]/90 border border-[#A88B65]/25 p-7 sm:p-8 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.65)]"
+            className="lg:col-span-5 rounded-2xl bg-[#161513]/90 border border-[#A88B65]/25 p-6 sm:p-8 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.65)]"
           >
             <div className="pb-4 border-b border-[#49443D]/60 flex items-center justify-between gap-2">
-              <p className="text-[11px] uppercase tracking-[0.2em] font-semibold text-[#C6A477]">
+              <p className="font-display text-[15px] font-semibold text-[#FFFFFF]">
                 Proposed Conceptual Framework
               </p>
-              <span className="text-[10px] uppercase tracking-[0.18em] text-[#D9D7D2]/80">
+              <span className="text-[13px] font-medium text-[#C6A477]">
                 Ongoing Study
               </span>
             </div>
 
-            <ol className="relative mt-6 space-y-6 before:content-[''] before:absolute before:left-[15px] before:top-3 before:bottom-3 before:w-px before:bg-[#A88B65]/35">
+            <ol className="relative mt-6 space-y-5 before:content-[''] before:absolute before:left-[15px] before:top-3 before:bottom-3 before:w-px before:bg-[#A88B65]/35">
               {researchData.conceptualLayers.map((layer) => (
                 <li key={layer.step} className="relative flex items-start gap-4">
-                  <span className="relative z-10 w-8 h-8 rounded-full shrink-0 flex items-center justify-center bg-[#29241F] border border-[#C6A477]/55 font-display font-bold text-sm text-[#C6A477] tabular-nums">
+                  <span className="relative z-10 w-8 h-8 rounded-lg shrink-0 flex items-center justify-center bg-[#29241F] border border-[#C6A477]/50 font-display font-bold text-xs text-[#C6A477] tabular-nums">
                     {layer.step}
                   </span>
                   <div className="pt-0.5">
-                    <h4 className="text-sm font-semibold text-[#FFFFFF]">
+                    <h4 className="font-display text-[15.5px] font-semibold text-[#FFFFFF]">
                       {layer.title}
                     </h4>
-                    <p className="mt-1 text-xs leading-relaxed text-[#D9D7D2]/85">
+                    <p className="mt-1 text-[13.5px] leading-relaxed text-[#D9D7D2]">
                       {layer.detail}
                     </p>
                   </div>
@@ -113,7 +113,7 @@ export function ResearchSection() {
               ))}
             </ol>
 
-            <p className="mt-7 pt-4 border-t border-[#49443D]/60 text-[11px] leading-relaxed text-[#D9D7D2]/75">
+            <p className="mt-6 pt-4 border-t border-[#49443D]/60 text-[13px] leading-relaxed text-[#D9D7D2]/90">
               Evaluated with synthetic organizational data in controlled
               experimental scenarios. No completed validation or published
               results claimed.

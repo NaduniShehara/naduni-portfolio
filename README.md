@@ -8,7 +8,7 @@ A modern, editorial-style personal portfolio built with **Next.js (App Router)**
 
 - **Framework:** Next.js 16 (App Router)
 - **Language:** TypeScript
-- **Styling:** Tailwind CSS v4 (`Barlow Condensed` + `Inter` + `Cormorant Garamond` via `next/font/google`)
+- **Styling:** Tailwind CSS v4 (`Plus Jakarta Sans` + `Inter` via `next/font/google`)
 - **Animations:** `motion` (with `reducedMotion="user"` support)
 - **Icons:** `lucide-react`
 - **Media:** Next.js `Image`, lazy-loaded `<video preload="none">` demonstration modal, and PDF thumbnail previews

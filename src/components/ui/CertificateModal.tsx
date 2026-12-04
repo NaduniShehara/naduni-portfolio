@@ -71,7 +71,7 @@ export function CertificateModal({ item, onClose }: CertificateModalProps) {
             ) : null}
             <h3
               id="certificate-modal-title"
-              className="mt-1 font-display font-bold uppercase text-2xl sm:text-3xl text-[#FFFFFF]"
+              className="mt-1 font-display font-semibold text-xl sm:text-2xl tracking-[-0.015em] text-[#FFFFFF]"
             >
               {item.title}
             </h3>

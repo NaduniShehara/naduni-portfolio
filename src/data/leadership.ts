@@ -1,7 +1,7 @@
 import type { LeadershipData } from "@/types/portfolio";
 
 export const leadershipData: LeadershipData = {
-  sectionTitle: "BEYOND THE CODE.",
+  sectionTitle: "Leadership & recognition.",
   currentRole: {
     role: "Webmaster — IEEE Women in Engineering",
     organization: "IEEE Women in Engineering",

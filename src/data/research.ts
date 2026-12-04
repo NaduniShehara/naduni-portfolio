@@ -1,7 +1,7 @@
 import type { ResearchData } from "@/types/portfolio";
 
 export const researchData: ResearchData = {
-  sectionTitle: "RESEARCH & INNOVATION.",
+  sectionTitle: "Research & innovation.",
   title:
     "History-Aware Detection and Adaptive Masking of Cumulative Confidential Information Leakage in Multi-Agent AI Systems",
   status: "Ongoing Undergraduate Research",

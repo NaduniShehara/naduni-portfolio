@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { Barlow_Condensed, Cormorant_Garamond, Inter } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { MotionProvider } from "@/components/ui/MotionProvider";
 import { profileData } from "@/data/profile";
 import "./globals.css";
 
-const barlowCondensed = Barlow_Condensed({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["600", "700"],
-  variable: "--font-barlow-condensed",
+  weight: "variable",
+  variable: "--font-plus-jakarta",
   display: "swap",
 });
 
@@ -15,14 +15,6 @@ const inter = Inter({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-inter",
-  display: "swap",
-});
-
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["500", "600"],
-  style: ["normal", "italic"],
-  variable: "--font-cormorant",
   display: "swap",
 });
 
@@ -64,8 +56,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: profileData.portraitPath,
-        width: 960,
-        height: 1200,
+        width: 864,
+        height: 1094,
         alt: profileData.portraitAlt,
       },
     ],
@@ -83,12 +75,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${barlowCondensed.variable} ${inter.variable} ${cormorant.variable} h-full antialiased`}
+      className={`${plusJakarta.variable} ${inter.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#F4F3F0] text-[#242424] font-sans text-[15.5px] sm:text-base">
+      <body className="min-h-full flex flex-col bg-[#F4F3F0] text-[#242424] font-sans text-[15.5px] sm:text-base leading-[1.65]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-[#161513] focus:text-[#FFFFFF] focus:px-4 focus:py-2 focus:text-xs focus:tracking-widest focus:uppercase focus:border focus:border-[#C6A477]"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-[#161513] focus:text-[#FFFFFF] focus:px-4 focus:py-2 focus:rounded-md focus:text-xs focus:font-medium focus:border focus:border-[#C6A477]"
         >
           Skip to main content
         </a>

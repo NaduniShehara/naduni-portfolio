@@ -74,7 +74,7 @@ export function Navbar({ cv }: { cv: CvAvailability }) {
       <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12 h-[72px] flex items-center justify-between gap-6">
         <Link
           href="/#home"
-          className="font-serif text-2xl sm:text-[1.75rem] font-semibold tracking-[0.06em] text-[#FFFFFF] hover:text-[#C6A477] transition-colors"
+          className="font-display text-2xl font-bold tracking-[-0.03em] text-[#FFFFFF] hover:text-[#C6A477] transition-colors"
           aria-label="N.S Jayathilake — Home"
         >
           {profileData.monogram}
@@ -82,7 +82,7 @@ export function Navbar({ cv }: { cv: CvAvailability }) {
 
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-7 lg:gap-9"
+          className="hidden md:flex items-center gap-7 lg:gap-8"
         >
           {navLinks.map((item) => {
             const isActive =
@@ -94,9 +94,9 @@ export function Navbar({ cv }: { cv: CvAvailability }) {
               <Link
                 key={item.id}
                 href={item.href}
-                className={`relative text-[11px] uppercase tracking-[0.2em] font-medium transition-colors py-1.5 ${isActive
+                className={`relative text-[15px] font-medium tracking-[-0.01em] transition-colors py-1.5 ${isActive
                     ? "text-[#C6A477]"
-                    : "text-[#F4F3F0]/85 hover:text-[#FFFFFF]"
+                    : "text-[#F4F3F0] hover:text-[#C6A477]"
                   }`}
               >
                 <span>{item.label}</span>
@@ -114,7 +114,7 @@ export function Navbar({ cv }: { cv: CvAvailability }) {
           <CvActions cv={cv} variant="navbar" />
           <Link
             href="/#contact"
-            className="px-5 py-2 rounded-full text-[11px] uppercase tracking-[0.18em] font-semibold border border-[#A88B65]/50 text-[#F4F3F0] hover:border-[#C6A477] hover:bg-[#29241F] hover:text-[#C6A477] transition-all duration-200"
+            className="px-4 py-2 rounded-lg text-sm font-medium border border-[#A88B65]/60 text-[#FFFFFF] hover:border-[#C6A477] hover:bg-[#29241F] hover:text-[#C6A477] transition-all duration-200"
           >
             Hire / Connect
           </Link>
@@ -150,7 +150,7 @@ export function Navbar({ cv }: { cv: CvAvailability }) {
                 key={item.id}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="text-xs uppercase tracking-[0.22em] font-medium text-[#F4F3F0] hover:text-[#C6A477] py-2 border-b border-[#49443D]/45"
+                className="text-[15px] font-medium text-[#F4F3F0] hover:text-[#C6A477] py-2 border-b border-[#49443D]/45"
               >
                 {item.label}
               </Link>

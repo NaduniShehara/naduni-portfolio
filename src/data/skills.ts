@@ -8,8 +8,8 @@ export const skillGroups: SkillGroup[] = [
       "Structured server-side design, domain modeling, and reliable API architecture.",
     featured: true,
     items: [
-      { name: "Java" },
-      { name: "Spring Boot" },
+      { name: "Java", descriptor: "Core strength" },
+      { name: "Spring Boot", descriptor: "Core strength" },
       { name: "RESTful APIs" },
       { name: "Spring Data JPA" },
       { name: "Hibernate" },
@@ -50,8 +50,8 @@ export const skillGroups: SkillGroup[] = [
     subtitle:
       "Continuous learning in AI systems, modern frameworks, and connected prototypes.",
     items: [
-      { name: "Python", descriptor: "currently learning" },
-      { name: "Angular", descriptor: "currently learning" },
+      { name: "Python", descriptor: "Currently learning" },
+      { name: "Angular", descriptor: "Currently learning" },
       { name: "Artificial Intelligence" },
       { name: "Agentic AI" },
       { name: "IoT project experience" },

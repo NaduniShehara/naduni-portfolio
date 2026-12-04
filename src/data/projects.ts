@@ -136,7 +136,7 @@ export const projectsData: ProjectItem[] = [
       "Ensuring check-in and locker assignment remain synchronized during peak gym entry.",
     ],
     posterImage: "/images/projects/focus-fitness/cover.webp",
-    posterAlt: "Focus Fitness member portal dashboard",
+    posterAlt: "Focus Fitness application homepage",
     demoVideo: "/videos/focusfitness.mp4",
     repositories: [
       {
@@ -151,6 +151,11 @@ export const projectsData: ProjectItem[] = [
     gallery: [
       {
         src: "/images/projects/focus-fitness/cover.webp",
+        alt: "Focus Fitness application homepage",
+        caption: "Public homepage showcasing the Focus Fitness platform and its smart fitness features.",
+      },
+      {
+        src: "/images/projects/focus-fitness/member-dashboard.webp",
         alt: "Focus Fitness member portal dashboard with locker and gym rush status",
         caption: "Member dashboard showing trainer assignment, metrics, locker status, and rush analysis.",
       },
@@ -173,7 +178,7 @@ export const projectsData: ProjectItem[] = [
     title:
       "DormAssign – University Hostel Allocation & Residential Management System",
     type: "University Hostel Management Project",
-    isGroupProject: false,
+    isGroupProject: true,
     shortDescription:
       "A residential management platform digitizing university hostel allocation, mutual room swaps, late passes, clearance requests, and interactive campus mapping.",
     overview:
@@ -281,8 +286,9 @@ export const projectsData: ProjectItem[] = [
       "Calibrating threshold indicators cleanly across temperature, humidity, moisture, and light readings.",
       "Validating sensor behavior and hardware wiring iteratively as a collaborative embedded systems team.",
     ],
-    posterImage: "/images/projects/smart-greenhouse/image3.jpeg",
-    posterAlt: "Smart Greenhouse breadboard prototype with environmental sensors",
+    posterImage: "/images/projects/smart-greenhouse/cover.webp",
+    posterAlt:
+      "Smart Greenhouse assembled sensor hardware prototype alongside its Proteus 8 circuit simulation schematic",
     demoLink: "https://lnkd.in/gnBYMJ9x",
     repositories: [
       {

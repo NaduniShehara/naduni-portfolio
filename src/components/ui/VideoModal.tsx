@@ -71,7 +71,7 @@ export function VideoModal({
             </p>
             <h3
               id="video-modal-title"
-              className="mt-0.5 font-display font-bold uppercase text-xl sm:text-2xl text-[#FFFFFF]"
+              className="mt-0.5 font-display font-semibold text-lg sm:text-xl tracking-[-0.015em] text-[#FFFFFF]"
             >
               {title}
             </h3>

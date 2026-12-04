@@ -77,6 +77,7 @@ export interface ProjectItem {
   challengesAndLessons: string[];
   posterImage: string;
   posterAlt: string;
+  posterFocus?: "top" | "center";
   demoVideo?: string;
   demoLink?: string;
   repositories?: RepositoryLink[];

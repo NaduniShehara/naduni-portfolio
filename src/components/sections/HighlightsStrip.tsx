@@ -35,14 +35,14 @@ export function HighlightsStrip() {
               key={item.label}
               className="py-7 sm:py-8 md:px-8 first:md:pl-0 last:md:pr-0 flex items-center gap-4 sm:gap-5"
             >
-              <span className="font-display font-bold text-3xl sm:text-[2.6rem] leading-none tracking-[-0.01em] text-[#C6A477] tabular-nums shrink-0">
+              <span className="font-display font-bold text-2xl sm:text-[1.85rem] leading-none tracking-[-0.025em] text-[#C6A477] tabular-nums shrink-0">
                 {item.value}
               </span>
               <div className="min-w-0">
-                <p className="text-xs sm:text-[13px] uppercase tracking-[0.14em] font-semibold text-[#FFFFFF]">
+                <p className="font-display text-[15px] font-semibold text-[#FFFFFF]">
                   {item.label}
                 </p>
-                <p className="mt-1 text-xs leading-snug text-[#D9D7D2]/85">
+                <p className="mt-0.5 text-[13.5px] leading-snug text-[#E5E3DE]">
                   {item.detail}
                 </p>
               </div>

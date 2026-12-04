@@ -44,7 +44,7 @@ export function ProjectDemoMedia({
             aria-label={`Play demo video for ${title}`}
             className="absolute inset-0 flex items-center justify-center cursor-pointer group"
           >
-            <span className="inline-flex items-center gap-3 px-6 py-3.5 rounded-full bg-[#161513]/90 text-[#FFFFFF] border border-[#C6A477]/70 group-hover:bg-[#C6A477] group-hover:text-[#161513] transition-colors text-xs uppercase tracking-[0.22em] font-semibold backdrop-blur-xs">
+            <span className="inline-flex items-center gap-2.5 px-5 py-3 rounded-lg bg-[#161513]/90 text-[#FFFFFF] border border-[#C6A477]/70 group-hover:bg-[#C6A477] group-hover:text-[#161513] transition-colors text-sm font-semibold backdrop-blur-xs">
               <Play className="w-4 h-4 fill-current" aria-hidden="true" />
               <span>Play Demo Video</span>
             </span>
@@ -83,7 +83,7 @@ export function ProjectDemoButton({
       <button
         type="button"
         onClick={() => setVideoOpen(true)}
-        className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full text-xs uppercase tracking-[0.2em] font-semibold bg-[#C6A477] text-[#161513] hover:bg-[#FFFFFF] transition-colors cursor-pointer"
+        className="inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm font-semibold bg-[#C6A477] text-[#161513] hover:bg-[#FFFFFF] transition-colors cursor-pointer"
       >
         <Play className="w-4 h-4 fill-current" aria-hidden="true" />
         <span>Watch Demo Video</span>

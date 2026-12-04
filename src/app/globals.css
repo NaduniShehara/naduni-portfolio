@@ -24,9 +24,8 @@
   --color-pure-white: var(--color-pure-white);
   --color-text-black: var(--color-text-black);
 
-  --font-display: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
+  --font-display: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
   --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
-  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
 }
 
 html {
@@ -57,10 +56,8 @@ body {
 }
 
 .editorial-grid-rule {
-  background-image: linear-gradient(
-    to right,
-    rgba(168, 139, 101, 0.12) 1px,
-    transparent 1px
-  );
+  background-image: linear-gradient(to right,
+      rgba(168, 139, 101, 0.12) 1px,
+      transparent 1px);
   background-size: 25% 100%;
 }

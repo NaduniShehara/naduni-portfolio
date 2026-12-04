@@ -29,16 +29,16 @@ export function Footer() {
           <div className="flex items-center gap-4">
             <Link
               href="/#home"
-              className="font-serif text-3xl font-semibold tracking-[0.06em] text-[#FFFFFF]"
+              className="font-display text-2xl sm:text-[1.7rem] font-bold tracking-[-0.03em] text-[#FFFFFF]"
             >
               {profileData.monogram}
             </Link>
             <div className="h-8 w-px bg-[#49443D]" aria-hidden="true" />
             <div>
-              <p className="text-sm font-semibold text-[#FFFFFF]">
+              <p className="font-display text-[15px] font-semibold text-[#FFFFFF]">
                 {profileData.displayName}
               </p>
-              <p className="text-[11px] uppercase tracking-[0.2em] text-[#C6A477]">
+              <p className="text-[13px] font-medium text-[#C6A477]">
                 {profileData.title}
               </p>
             </div>
@@ -52,7 +52,7 @@ export function Footer() {
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-xs uppercase tracking-[0.16em] text-[#D9D7D2] hover:text-[#C6A477] transition-colors"
+                className="text-sm font-medium text-[#E8E6E1] hover:text-[#C6A477] transition-colors"
               >
                 {link.label}
               </Link>
@@ -63,7 +63,7 @@ export function Footer() {
             <a
               href={`mailto:${profileData.social.email}`}
               aria-label="Send email to N.S Jayathilake"
-              className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#A88B65]/35 text-[#F4F3F0] hover:border-[#C6A477] hover:text-[#C6A477] transition-colors"
+              className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-[#A88B65]/40 text-[#FFFFFF] hover:border-[#C6A477] hover:text-[#C6A477] transition-colors"
             >
               <Mail className="w-4 h-4" aria-hidden="true" />
             </a>
@@ -72,7 +72,7 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub profile"
-              className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#A88B65]/35 text-[#F4F3F0] hover:border-[#C6A477] hover:text-[#C6A477] transition-colors"
+              className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-[#A88B65]/40 text-[#FFFFFF] hover:border-[#C6A477] hover:text-[#C6A477] transition-colors"
             >
               <GitHubIcon className="w-4 h-4" />
             </a>
@@ -81,14 +81,14 @@ export function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn profile"
-              className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-[#A88B65]/35 text-[#F4F3F0] hover:border-[#C6A477] hover:text-[#C6A477] transition-colors"
+              className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-[#A88B65]/40 text-[#FFFFFF] hover:border-[#C6A477] hover:text-[#C6A477] transition-colors"
             >
               <LinkedInIcon className="w-4 h-4" />
             </a>
             <button
               type="button"
               onClick={scrollToTop}
-              className="ml-2 inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[11px] uppercase tracking-[0.18em] font-semibold border border-[#A88B65]/40 text-[#C6A477] hover:border-[#C6A477] hover:text-[#FFFFFF] transition-colors cursor-pointer"
+              className="ml-2 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[13.5px] font-medium border border-[#A88B65]/45 text-[#C6A477] hover:border-[#C6A477] hover:text-[#FFFFFF] transition-colors cursor-pointer"
             >
               <span>Top</span>
               <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
@@ -96,7 +96,7 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#D9D7D2]/75">
+        <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[13px] text-[#D9D7D2]">
           <p>
             © {year} {profileData.displayName}. All rights reserved.
           </p>

@@ -36,25 +36,24 @@ export function AboutSection({ cv }: { cv: CvAvailability }) {
           {/* Right: Open Editorial Narrative + Compact Academic Strip */}
           <Reveal delay={0.08} className="lg:col-span-7">
             <SectionHeading
-              eyebrow="The Person Behind the Code"
               title={profileData.aboutTitle}
               theme="light"
             />
 
-            <div className="mt-7 space-y-5 text-[15.5px] sm:text-base leading-[1.82] text-[#49443D]">
+            <div className="mt-6 space-y-4 text-[15.5px] sm:text-[16.5px] leading-[1.75] text-[#49443D]">
               {profileData.aboutParagraphs.map((paragraph, index) => (
                 <p key={index}>{paragraph}</p>
               ))}
             </div>
 
             {edu ? (
-              <div className="mt-9 rounded-xl bg-[#F4F3F0]/80 px-6 py-5 border border-[#D9D7D2]/70">
+              <div className="mt-8 rounded-xl bg-[#F4F3F0]/80 px-5 sm:px-6 py-4.5 border border-[#D9D7D2]/75">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] font-semibold text-[#6E5637]">
+                  <span className="inline-flex items-center gap-2 text-[13px] font-semibold text-[#6E5637]">
                     <GraduationCap className="w-4 h-4" aria-hidden="true" />
                     <span>{edu.level} Education</span>
                   </span>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#49443D]">
+                  <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#49443D]">
                     <Calendar
                       className="w-3.5 h-3.5 text-[#6E5637]"
                       aria-hidden="true"
@@ -63,16 +62,16 @@ export function AboutSection({ cv }: { cv: CvAvailability }) {
                   </span>
                 </div>
 
-                <div className="mt-2.5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5">
+                <div className="mt-2 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5">
                   <div>
-                    <p className="font-display font-bold uppercase text-xl tracking-[-0.01em] text-[#161513]">
+                    <p className="font-display font-bold text-[1.0625rem] tracking-[-0.015em] text-[#161513]">
                       {edu.institution}
                     </p>
                     <p className="text-sm font-medium text-[#242424]">
                       {edu.degree}
                     </p>
                   </div>
-                  <p className="inline-flex items-center gap-1.5 text-xs text-[#49443D] shrink-0">
+                  <p className="inline-flex items-center gap-1.5 text-[13px] text-[#49443D] shrink-0">
                     <MapPin
                       className="w-3.5 h-3.5 text-[#6E5637]"
                       aria-hidden="true"
@@ -83,14 +82,14 @@ export function AboutSection({ cv }: { cv: CvAvailability }) {
               </div>
             ) : null}
 
-            <div className="mt-8 pt-7 border-t border-[#D9D7D2]/80 flex flex-wrap items-center justify-between gap-5">
-              <div className="flex flex-wrap items-center gap-3">
+            <div className="mt-8 pt-6 border-t border-[#D9D7D2]/80 flex flex-wrap items-center justify-between gap-5">
+              <div className="flex flex-wrap items-center gap-2.5">
                 <a
                   href={profileData.social.github}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub profile"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.16em] font-semibold border border-[#D9D7D2] text-[#161513] hover:border-[#161513] hover:bg-[#F4F3F0] transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border border-[#D9D7D2] text-[#161513] hover:border-[#161513] hover:bg-[#F4F3F0] transition-colors"
                 >
                   <GitHubIcon className="w-4 h-4" />
                   <span>GitHub</span>
@@ -100,7 +99,7 @@ export function AboutSection({ cv }: { cv: CvAvailability }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn profile"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.16em] font-semibold border border-[#D9D7D2] text-[#161513] hover:border-[#161513] hover:bg-[#F4F3F0] transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border border-[#D9D7D2] text-[#161513] hover:border-[#161513] hover:bg-[#F4F3F0] transition-colors"
                 >
                   <LinkedInIcon className="w-4 h-4" />
                   <span>LinkedIn</span>
@@ -108,7 +107,7 @@ export function AboutSection({ cv }: { cv: CvAvailability }) {
                 <a
                   href={`mailto:${profileData.social.email}`}
                   aria-label="Email N.S Jayathilake"
-                  className="inline-flex items-center justify-center w-10 h-10 rounded-full border border-[#D9D7D2] text-[#161513] hover:border-[#161513] hover:bg-[#F4F3F0] transition-colors"
+                  className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-[#D9D7D2] text-[#161513] hover:border-[#161513] hover:bg-[#F4F3F0] transition-colors"
                 >
                   <Mail className="w-4 h-4" aria-hidden="true" />
                 </a>

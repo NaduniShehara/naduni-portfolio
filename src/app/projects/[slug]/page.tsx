@@ -85,14 +85,14 @@ export default async function ProjectDetailPage({
           <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12">
             <Link
               href="/#work"
-              className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] font-semibold text-[#C6A477] hover:text-[#FFFFFF] transition-colors"
+              className="inline-flex items-center gap-2 text-sm font-medium text-[#C6A477] hover:text-[#FFFFFF] transition-colors"
             >
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
               <span>Back to Portfolio</span>
             </Link>
 
             <div className="mt-7 flex flex-wrap items-center gap-2.5">
-              <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[10px] uppercase tracking-[0.22em] font-semibold border border-[#A88B65]/45 text-[#C6A477]">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-medium border border-[#A88B65]/45 text-[#C6A477]">
                 {project.isGroupProject ? (
                   <Users className="w-3.5 h-3.5" aria-hidden="true" />
                 ) : (
@@ -100,14 +100,14 @@ export default async function ProjectDetailPage({
                 )}
                 <span>{project.type}</span>
               </span>
-              <span className="px-3.5 py-1.5 rounded-full text-[10px] uppercase tracking-[0.22em] font-semibold bg-[#29241F] text-[#F4F3F0] border border-[#A88B65]/30">
+              <span className="px-3 py-1 rounded-md text-xs font-medium bg-[#29241F] text-[#F4F3F0] border border-[#A88B65]/30">
                 {project.isGroupProject
                   ? "Collaborative Group Project"
                   : "Independent Project"}
               </span>
             </div>
 
-            <h1 className="mt-5 font-display font-bold uppercase tracking-[-0.015em] leading-[0.98] text-[clamp(2.4rem,5vw,4.35rem)] text-[#FFFFFF]">
+            <h1 className="mt-5 font-display font-bold tracking-[-0.03em] leading-[1.08] text-[clamp(2rem,4.2vw,3.35rem)] text-[#FFFFFF]">
               {project.title}
             </h1>
 
@@ -130,7 +130,7 @@ export default async function ProjectDetailPage({
                   href={project.demoLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full text-xs uppercase tracking-[0.2em] font-semibold bg-[#C6A477] text-[#161513] hover:bg-[#FFFFFF] transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm font-semibold bg-[#C6A477] text-[#161513] hover:bg-[#FFFFFF] transition-colors"
                 >
                   <span>View Project Demo</span>
                   <ExternalLink className="w-4 h-4" aria-hidden="true" />
@@ -143,7 +143,7 @@ export default async function ProjectDetailPage({
                   href={repo.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3.5 rounded-full text-xs uppercase tracking-[0.18em] font-semibold border border-[#A88B65]/50 text-[#FFFFFF] hover:border-[#C6A477] hover:text-[#C6A477] transition-colors"
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-lg text-sm font-medium border border-[#A88B65]/50 text-[#FFFFFF] hover:border-[#C6A477] hover:text-[#C6A477] transition-colors"
                 >
                   <GitHubIcon className="w-4 h-4" />
                   <span>{repo.label}</span>
@@ -172,7 +172,7 @@ export default async function ProjectDetailPage({
                 <p className="text-[11px] uppercase tracking-[0.24em] text-[#6E5637] font-semibold">
                   Project Overview
                 </p>
-                <h2 className="mt-2 font-display font-bold uppercase text-3xl text-[#161513]">
+                <h2 className="mt-2 font-display font-semibold text-2xl sm:text-[1.75rem] tracking-[-0.02em] text-[#161513]">
                   Architecture & Purpose
                 </h2>
                 <p className="mt-4 text-[15.5px] sm:text-base leading-[1.82] text-[#49443D]">
@@ -188,7 +188,7 @@ export default async function ProjectDetailPage({
                   {project.techStack.map((tech) => (
                     <li
                       key={tech}
-                      className="px-3.5 py-1.5 rounded-full text-xs font-medium bg-[#161513] text-[#F4F3F0] border border-[#A88B65]/30"
+                      className="px-3 py-1.5 rounded-md text-xs font-medium bg-[#161513] text-[#F4F3F0] border border-[#A88B65]/30"
                     >
                       {tech}
                     </li>
@@ -203,7 +203,7 @@ export default async function ProjectDetailPage({
                 <p className="text-[11px] uppercase tracking-[0.22em] text-[#6E5637] font-semibold">
                   01 · Problem
                 </p>
-                <h2 className="mt-2 font-display font-bold uppercase text-3xl text-[#161513]">
+                <h2 className="mt-2 font-display font-semibold text-2xl tracking-[-0.02em] text-[#161513]">
                   The Challenge
                 </h2>
                 <p className="mt-4 text-[15px] sm:text-base leading-[1.8] text-[#49443D]">
@@ -215,7 +215,7 @@ export default async function ProjectDetailPage({
                 <p className="text-[11px] uppercase tracking-[0.22em] text-[#6E5637] font-semibold">
                   02 · Solution
                 </p>
-                <h2 className="mt-2 font-display font-bold uppercase text-3xl text-[#161513]">
+                <h2 className="mt-2 font-display font-semibold text-2xl tracking-[-0.02em] text-[#161513]">
                   Engineering Approach
                 </h2>
                 <p className="mt-4 text-[15px] sm:text-base leading-[1.8] text-[#49443D]">
@@ -282,7 +282,7 @@ export default async function ProjectDetailPage({
                 <p className="text-[11px] uppercase tracking-[0.22em] text-[#6E5637] font-semibold">
                   Visual Gallery
                 </p>
-                <h2 className="mt-2 font-display font-bold uppercase text-3xl text-[#161513]">
+                <h2 className="mt-2 font-display font-semibold text-2xl sm:text-[1.75rem] tracking-[-0.02em] text-[#161513]">
                   Application & System Views
                 </h2>
                 <div className="mt-6">
@@ -298,7 +298,7 @@ export default async function ProjectDetailPage({
                   <Lightbulb className="w-4 h-4" aria-hidden="true" />
                   <span>Engineering Reflections</span>
                 </div>
-                <h2 className="mt-2 font-display font-bold uppercase text-3xl text-[#161513]">
+                <h2 className="mt-2 font-display font-semibold text-2xl sm:text-[1.75rem] tracking-[-0.02em] text-[#161513]">
                   Lessons Learned
                 </h2>
                 <ul className="mt-6 grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -307,7 +307,7 @@ export default async function ProjectDetailPage({
                       key={idx}
                       className="flex flex-col gap-2 pt-4 border-t border-[#A88B65]/45 text-[15px] leading-relaxed text-[#49443D]"
                     >
-                      <span className="font-display font-bold text-2xl text-[#6E5637] tabular-nums">
+                      <span className="font-display font-semibold text-xl text-[#6E5637] tabular-nums">
                         0{idx + 1}
                       </span>
                       <span>{lesson}</span>
@@ -324,13 +324,13 @@ export default async function ProjectDetailPage({
                   <p className="text-[11px] uppercase tracking-[0.22em] text-[#6E5637] font-semibold">
                     Continue Exploring
                   </p>
-                  <h2 className="mt-1 font-display font-bold uppercase text-3xl text-[#161513]">
+                  <h2 className="mt-1 font-display font-semibold text-2xl sm:text-[1.75rem] tracking-[-0.02em] text-[#161513]">
                     Related Projects
                   </h2>
                 </div>
                 <Link
                   href="/#work"
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs uppercase tracking-[0.18em] font-semibold border border-[#161513]/25 text-[#161513] hover:border-[#161513] transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-sm font-medium border border-[#161513]/25 text-[#161513] hover:border-[#161513] transition-colors"
                 >
                   <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                   <span>Back to Portfolio</span>
@@ -358,7 +358,7 @@ export default async function ProjectDetailPage({
                         <p className="text-[10px] uppercase tracking-[0.2em] font-semibold text-[#6E5637]">
                           {rel.type}
                         </p>
-                        <h3 className="mt-1 font-display font-bold uppercase text-2xl text-[#161513] group-hover:text-[#6E5637] transition-colors">
+                        <h3 className="mt-1 font-display font-semibold text-xl tracking-[-0.015em] text-[#161513] group-hover:text-[#6E5637] transition-colors">
                           {rel.name}
                         </h3>
                       </div>

@@ -91,25 +91,24 @@ export function ContactSection() {
           {/* Left Deep Espresso Panel */}
           <Reveal className="lg:col-span-5 min-w-0 bg-[#29241F] p-8 sm:p-10 lg:p-12 flex flex-col justify-between">
             <div>
-              <div className="inline-flex items-center gap-3 text-[11px] uppercase tracking-[0.26em] font-semibold text-[#C6A477]">
-                <span aria-hidden="true" className="h-px w-8 bg-[#C6A477]" />
+              <div className="inline-flex items-center gap-2.5 text-xs uppercase tracking-[0.12em] font-semibold text-[#C6A477]">
+                <span aria-hidden="true" className="h-px w-5 bg-[#C6A477]" />
                 <span>Get in Touch</span>
               </div>
 
-              <h2 className="mt-5 font-display font-bold uppercase tracking-[-0.015em] leading-[0.95] text-[clamp(2.2rem,4.5vw,3.9rem)] text-[#FFFFFF] break-words">
-                LET&apos;S BUILD
-                <span className="block">SOMETHING</span>
-                <span className="block text-[#C6A477]">MEANINGFUL.</span>
+              <h2 className="mt-4 font-display font-bold tracking-[-0.028em] leading-[1.08] text-[clamp(2.05rem,3.4vw,2.95rem)] text-[#FFFFFF] break-words">
+                Let&apos;s build
+                <span className="block text-[#C6A477]">something meaningful.</span>
               </h2>
 
-              <p className="mt-5 text-[15px] leading-[1.7] text-[#D9D7D2]">
+              <p className="mt-5 text-[15.5px] leading-[1.7] text-[#D9D7D2]">
                 {profileData.contactSubheading}
               </p>
             </div>
 
             <div className="mt-10 pt-8 border-t border-[#A88B65]/20 space-y-6">
               <div>
-                <p className="text-[10px] uppercase tracking-[0.22em] font-semibold text-[#C6A477] mb-1.5">
+                <p className="text-xs font-semibold text-[#C6A477] mb-1.5">
                   Email
                 </p>
                 <div className="flex flex-wrap items-center gap-2.5">
@@ -127,7 +126,7 @@ export function ContactSection() {
                     type="button"
                     onClick={handleCopyEmail}
                     aria-label="Copy email address"
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] uppercase tracking-[0.16em] font-semibold border border-[#A88B65]/40 text-[#C6A477] hover:border-[#C6A477] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium border border-[#A88B65]/40 text-[#C6A477] hover:border-[#C6A477] transition-colors cursor-pointer"
                   >
                     {copied ? (
                       <>
@@ -145,7 +144,7 @@ export function ContactSection() {
               </div>
 
               <div>
-                <p className="text-[10px] uppercase tracking-[0.22em] font-semibold text-[#C6A477] mb-1.5">
+                <p className="text-xs font-semibold text-[#C6A477] mb-1.5">
                   Location
                 </p>
                 <p className="inline-flex items-center gap-2 text-sm text-[#F4F3F0]">
@@ -157,12 +156,12 @@ export function ContactSection() {
                 </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="flex flex-wrap items-center gap-2.5 pt-1">
                 <a
                   href={profileData.social.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs uppercase tracking-[0.16em] font-semibold border border-[#A88B65]/45 text-[#FFFFFF] hover:border-[#C6A477] hover:text-[#C6A477] transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border border-[#A88B65]/45 text-[#FFFFFF] hover:border-[#C6A477] hover:text-[#C6A477] transition-colors"
                 >
                   <GitHubIcon className="w-4 h-4" />
                   <span>GitHub</span>
@@ -171,7 +170,7 @@ export function ContactSection() {
                   href={profileData.social.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs uppercase tracking-[0.16em] font-semibold border border-[#A88B65]/45 text-[#FFFFFF] hover:border-[#C6A477] hover:text-[#C6A477] transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border border-[#A88B65]/45 text-[#FFFFFF] hover:border-[#C6A477] hover:text-[#C6A477] transition-colors"
                 >
                   <LinkedInIcon className="w-4 h-4" />
                   <span>LinkedIn</span>
@@ -186,11 +185,11 @@ export function ContactSection() {
             className="lg:col-span-7 min-w-0 bg-[#FFFFFF] text-[#242424] p-8 sm:p-10 lg:p-12"
           >
             <div className="pb-5 border-b border-[#D9D7D2]/80">
-              <p className="text-[11px] uppercase tracking-[0.22em] font-semibold text-[#6E5637]">
+              <p className="text-xs font-semibold text-[#6E5637]">
                 Direct Inquiry
               </p>
-              <h3 className="mt-1.5 font-display font-bold uppercase text-3xl tracking-[-0.01em] text-[#161513]">
-                Send a Message
+              <h3 className="mt-1 font-display font-bold text-2xl tracking-[-0.02em] text-[#161513]">
+                Send a message
               </h3>
             </div>
 
@@ -218,7 +217,7 @@ export function ContactSection() {
                 <div>
                   <label
                     htmlFor="contact-name"
-                    className="block text-[11px] uppercase tracking-[0.18em] font-semibold text-[#49443D] mb-2"
+                    className="block text-xs font-semibold text-[#49443D] mb-2"
                   >
                     Name
                   </label>
@@ -236,7 +235,7 @@ export function ContactSection() {
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="block text-[11px] uppercase tracking-[0.18em] font-semibold text-[#49443D] mb-2"
+                    className="block text-xs font-semibold text-[#49443D] mb-2"
                   >
                     Email
                   </label>
@@ -256,7 +255,7 @@ export function ContactSection() {
               <div>
                 <label
                   htmlFor="contact-subject"
-                  className="block text-[11px] uppercase tracking-[0.18em] font-semibold text-[#49443D] mb-2"
+                  className="block text-xs font-semibold text-[#49443D] mb-2"
                 >
                   Subject
                 </label>
@@ -275,7 +274,7 @@ export function ContactSection() {
               <div>
                 <label
                   htmlFor="contact-message"
-                  className="block text-[11px] uppercase tracking-[0.18em] font-semibold text-[#49443D] mb-2"
+                  className="block text-xs font-semibold text-[#49443D] mb-2"
                 >
                   Message
                 </label>
@@ -314,7 +313,7 @@ export function ContactSection() {
                   <button
                     type="submit"
                     disabled={status === "submitting"}
-                    className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-xs uppercase tracking-[0.2em] font-semibold bg-[#161513] text-[#FFFFFF] hover:bg-[#29241F] disabled:opacity-60 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-lg text-sm font-semibold bg-[#161513] text-[#FFFFFF] hover:bg-[#29241F] disabled:opacity-60 transition-colors cursor-pointer"
                   >
                     <Send className="w-4 h-4 text-[#C6A477]" aria-hidden="true" />
                     <span>
@@ -325,11 +324,10 @@ export function ContactSection() {
 
                 <a
                   href={mailtoHref}
-                  className={`inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-xs uppercase tracking-[0.2em] font-semibold transition-colors ${
-                    isEndpointConfigured
-                      ? "border border-[#D9D7D2] text-[#161513] hover:border-[#161513]"
-                      : "bg-[#161513] text-[#FFFFFF] hover:bg-[#29241F]"
-                  }`}
+                  className={`inline-flex items-center gap-2.5 px-6 py-3.5 rounded-lg text-sm font-semibold transition-colors ${isEndpointConfigured
+                    ? "border border-[#D9D7D2] text-[#161513] hover:border-[#161513]"
+                    : "bg-[#161513] text-[#FFFFFF] hover:bg-[#29241F]"
+                    }`}
                 >
                   <Mail className="w-4 h-4 text-[#C6A477]" aria-hidden="true" />
                   <span>
