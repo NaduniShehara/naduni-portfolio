@@ -104,6 +104,7 @@ export interface CertificationItem {
   previewImage: string;
   documentPath: string;
   isPdf: boolean;
+  isFeatured?: boolean;
 }
 
 export interface LeadershipRecognition {

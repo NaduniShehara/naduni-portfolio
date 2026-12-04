@@ -2,16 +2,6 @@ import type { CertificationItem } from "@/types/portfolio";
 
 export const certificationsData: CertificationItem[] = [
   {
-    id: "hf-fundamentals-of-agents",
-    title: "Fundamentals of Agents",
-    issuer: "Hugging Face",
-    issueDate: "November 26, 2026",
-    credentialType: "Course / Unit Completion Credential",
-    previewImage: "/images/certificates/AgentCertificate1.png",
-    documentPath: "/images/certificates/AgentCertificate1.png",
-    isPdf: false,
-  },
-  {
     id: "sliit-aiml-stage-1",
     title: "AI/ML Engineer – Stage 1",
     issuer: "SLIIT",
@@ -21,6 +11,18 @@ export const certificationsData: CertificationItem[] = [
     previewImage: "/images/certificates/AIML1-thumb.png",
     documentPath: "/images/certificates/AIML1.pdf",
     isPdf: true,
+    isFeatured: true,
+  },
+  {
+    id: "hf-fundamentals-of-agents",
+    title: "Fundamentals of Agents",
+    issuer: "Hugging Face",
+    issueDate: "November 26, 2026",
+    credentialType: "Course / Unit Completion Credential",
+    previewImage: "/images/certificates/AgentCertificate1.png",
+    documentPath: "/images/certificates/AgentCertificate1.png",
+    isPdf: false,
+    isFeatured: true,
   },
   {
     id: "hf-fine-tuning-llms",
@@ -31,6 +33,7 @@ export const certificationsData: CertificationItem[] = [
     previewImage: "/images/certificates/LLM2.png",
     documentPath: "/images/certificates/LLM2.png",
     isPdf: false,
+    isFeatured: true,
   },
   {
     id: "hf-fundamentals-of-llms",
@@ -41,6 +44,7 @@ export const certificationsData: CertificationItem[] = [
     previewImage: "/images/certificates/LLM1.png",
     documentPath: "/images/certificates/LLM1.png",
     isPdf: false,
+    isFeatured: false,
   },
   {
     id: "google-data-everywhere",
@@ -52,5 +56,17 @@ export const certificationsData: CertificationItem[] = [
     previewImage: "/images/certificates/Coursera1-thumb.png",
     documentPath: "/images/certificates/Coursera1.pdf",
     isPdf: true,
+    isFeatured: false,
+  },
+  {
+    id: "ieee-wie-wistem-2026",
+    title: "WiSTEM 2026 — Women in IoT",
+    issuer: "IEEE Women in Engineering Sri Lanka Section",
+    issueDate: "November 29, 2026",
+    credentialType: "Certificate of Participation",
+    previewImage: "/images/certificates/Iot_WIE-thumb.png",
+    documentPath: "/images/certificates/Iot_WIE.pdf",
+    isPdf: true,
+    isFeatured: false,
   },
 ];

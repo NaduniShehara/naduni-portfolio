@@ -13,8 +13,8 @@ export function HighlightsStrip() {
     },
     {
       value: credentialCount,
-      label: "Course Credentials",
-      detail: "LLMs, Agents, AI/ML & Data Foundations",
+      label: "Certifications",
+      detail: "AI/ML, Agents, LLMs, Data & IoT",
     },
     {
       value: "IEEE WIE",
