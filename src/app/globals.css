@@ -30,6 +30,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 72px;
   overflow-x: clip;
 }
 
@@ -60,4 +61,19 @@ body {
       rgba(168, 139, 101, 0.12) 1px,
       transparent 1px);
   background-size: 25% 100%;
+}
+
+.gold-shimmer-text {
+  background: linear-gradient(120deg, #E2C79E 0%, #C6A477 48%, #A88B65 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
 }

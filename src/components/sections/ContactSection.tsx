@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   AlertCircle,
   Check,
@@ -17,6 +17,8 @@ const FORMSPREE_ENDPOINT =
   process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT?.trim() ?? "";
 
 export function ContactSection() {
+  const formRef = useRef<HTMLFormElement>(null);
+  const copyTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [subject, setSubject] = useState("");
@@ -27,27 +29,54 @@ export function ContactSection() {
   >("idle");
   const [errorMessage, setErrorMessage] = useState("");
 
+  useEffect(() => {
+    return () => {
+      if (copyTimeoutRef.current) {
+        clearTimeout(copyTimeoutRef.current);
+      }
+    };
+  }, []);
+
   const isEndpointConfigured = FORMSPREE_ENDPOINT.length > 0;
 
   const mailtoHref = `mailto:${profileData.social.email}?subject=${encodeURIComponent(
-    subject || "Portfolio Inquiry"
+    subject.trim() || "Portfolio Inquiry"
   )}&body=${encodeURIComponent(
-    `Name: ${name}\nEmail: ${email}\n\n${message}`
+    `Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`
   )}`;
 
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(profileData.social.email);
       setCopied(true);
-      setTimeout(() => setCopied(false), 2200);
+      if (copyTimeoutRef.current) {
+        clearTimeout(copyTimeoutRef.current);
+      }
+      copyTimeoutRef.current = setTimeout(() => setCopied(false), 2200);
     } catch {
       setCopied(false);
     }
   };
 
+  const validateTrimmedFields = () => {
+    if (!name.trim() || !email.trim() || !subject.trim() || !message.trim()) {
+      setStatus("error");
+      setErrorMessage("Please complete all required fields before sending.");
+      return false;
+    }
+    setErrorMessage("");
+    if (status === "error") setStatus("idle");
+    return true;
+  };
+
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!isEndpointConfigured) return;
+    if (!validateTrimmedFields()) return;
+
+    if (!isEndpointConfigured) {
+      window.location.href = mailtoHref;
+      return;
+    }
 
     setStatus("submitting");
     setErrorMessage("");
@@ -59,7 +88,12 @@ export function ContactSection() {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
-        body: JSON.stringify({ name, email, subject, message }),
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          subject: subject.trim(),
+          message: message.trim(),
+        }),
       });
 
       if (!response.ok) {
@@ -84,12 +118,16 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="bg-[#161513] text-[#FFFFFF] py-20 sm:py-28 border-b border-[#A88B65]/20"
+      className="relative bg-[#161513] text-[#FFFFFF] py-20 sm:py-28 border-b border-[#A88B65]/20 overflow-hidden"
     >
-      <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 lg:grid-cols-12 rounded-2xl border border-[#A88B65]/25 overflow-hidden shadow-[0_28px_70px_-24px_rgba(0,0,0,0.75)]">
-          {/* Left Deep Espresso Panel */}
-          <Reveal className="lg:col-span-5 min-w-0 bg-[#29241F] p-8 sm:p-10 lg:p-12 flex flex-col justify-between">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_25%_50%,rgba(198,164,119,0.09),transparent_60%)]"
+      />
+      <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Left Open Editorial Column directly on obsidian canvas */}
+          <Reveal className="lg:col-span-5 min-w-0 flex flex-col justify-between lg:py-4">
             <div>
               <div className="inline-flex items-center gap-2.5 text-xs uppercase tracking-[0.12em] font-semibold text-[#C6A477]">
                 <span aria-hidden="true" className="h-px w-5 bg-[#C6A477]" />
@@ -98,7 +136,7 @@ export function ContactSection() {
 
               <h2 className="mt-4 font-display font-bold tracking-[-0.028em] leading-[1.08] text-[clamp(2.05rem,3.4vw,2.95rem)] text-[#FFFFFF] break-words">
                 Let&apos;s build
-                <span className="block text-[#C6A477]">something meaningful.</span>
+                <span className="block gold-shimmer-text pb-0.5">something meaningful.</span>
               </h2>
 
               <p className="mt-5 text-[15.5px] leading-[1.7] text-[#D9D7D2]">
@@ -114,7 +152,7 @@ export function ContactSection() {
                 <div className="flex flex-wrap items-center gap-2.5">
                   <a
                     href={`mailto:${profileData.social.email}`}
-                    className="inline-flex items-center gap-2 text-sm text-[#FFFFFF] hover:text-[#C6A477] transition-colors break-all"
+                    className="inline-flex items-center gap-2 text-sm text-[#FFFFFF] hover:text-[#C6A477] transition-colors break-words"
                   >
                     <Mail
                       className="w-4 h-4 text-[#C6A477] shrink-0"
@@ -126,7 +164,7 @@ export function ContactSection() {
                     type="button"
                     onClick={handleCopyEmail}
                     aria-label="Copy email address"
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-medium border border-[#A88B65]/40 text-[#C6A477] hover:border-[#C6A477] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-[#29241F] text-[#C6A477] hover:bg-[#C6A477] hover:text-[#161513] transition-colors cursor-pointer"
                   >
                     {copied ? (
                       <>
@@ -161,7 +199,7 @@ export function ContactSection() {
                   href={profileData.social.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border border-[#A88B65]/45 text-[#FFFFFF] hover:border-[#C6A477] hover:text-[#C6A477] transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium border border-[#A88B65]/40 text-[#FFFFFF] hover:border-[#C6A477] hover:bg-[#29241F] hover:text-[#C6A477] transition-colors duration-200"
                 >
                   <GitHubIcon className="w-4 h-4" />
                   <span>GitHub</span>
@@ -170,7 +208,7 @@ export function ContactSection() {
                   href={profileData.social.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium border border-[#A88B65]/45 text-[#FFFFFF] hover:border-[#C6A477] hover:text-[#C6A477] transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium border border-[#A88B65]/40 text-[#FFFFFF] hover:border-[#C6A477] hover:bg-[#29241F] hover:text-[#C6A477] transition-colors duration-200"
                 >
                   <LinkedInIcon className="w-4 h-4" />
                   <span>LinkedIn</span>
@@ -179,10 +217,10 @@ export function ContactSection() {
             </div>
           </Reveal>
 
-          {/* Right Pure White Form Panel */}
+          {/* Right Elevated Form Sheet */}
           <Reveal
             delay={0.08}
-            className="lg:col-span-7 min-w-0 bg-[#FFFFFF] text-[#242424] p-8 sm:p-10 lg:p-12"
+            className="lg:col-span-7 min-w-0 rounded-3xl bg-[#FFFFFF] text-[#242424] p-8 sm:p-10 lg:p-12 shadow-[0_32px_76px_-24px_rgba(0,0,0,0.65)]"
           >
             <div className="pb-5 border-b border-[#D9D7D2]/80">
               <p className="text-xs font-semibold text-[#6E5637]">
@@ -194,7 +232,7 @@ export function ContactSection() {
             </div>
 
             {!isEndpointConfigured ? (
-              <div className="mt-5 rounded-lg px-4 py-3 bg-[#F4F3F0] text-xs leading-relaxed text-[#49443D] flex items-start gap-2.5">
+              <div className="mt-5 rounded-xl px-4 py-3 bg-[#F4F3F0]/80 text-xs leading-relaxed text-[#49443D] flex items-start gap-2.5">
                 <AlertCircle
                   className="w-4 h-4 text-[#6E5637] shrink-0 mt-0.5"
                   aria-hidden="true"
@@ -212,7 +250,7 @@ export function ContactSection() {
               </div>
             ) : null}
 
-            <form onSubmit={handleSubmit} className="mt-6 space-y-5">
+            <form ref={formRef} onSubmit={handleSubmit} className="mt-6 space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
                   <label
@@ -229,7 +267,7 @@ export function ContactSection() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Your name"
-                    className="w-full px-4 py-3 rounded-lg text-sm bg-[#F4F3F0]/55 text-[#242424] border border-[#D9D7D2] focus:border-[#161513] focus:bg-[#FFFFFF] focus:outline-none transition-colors"
+                    className="w-full px-4 py-3 rounded-xl text-sm bg-[#F4F3F0]/85 text-[#242424] border border-transparent focus:border-[#C6A477] focus:ring-2 focus:ring-[#C6A477]/20 focus:bg-[#FFFFFF] focus:outline-none transition-all"
                   />
                 </div>
                 <div>
@@ -247,7 +285,7 @@ export function ContactSection() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="w-full px-4 py-3 rounded-lg text-sm bg-[#F4F3F0]/55 text-[#242424] border border-[#D9D7D2] focus:border-[#161513] focus:bg-[#FFFFFF] focus:outline-none transition-colors"
+                    className="w-full px-4 py-3 rounded-xl text-sm bg-[#F4F3F0]/85 text-[#242424] border border-transparent focus:border-[#C6A477] focus:ring-2 focus:ring-[#C6A477]/20 focus:bg-[#FFFFFF] focus:outline-none transition-all"
                   />
                 </div>
               </div>
@@ -267,7 +305,7 @@ export function ContactSection() {
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
                   placeholder="Internship, project collaboration, or inquiry"
-                  className="w-full px-4 py-3 rounded-lg text-sm bg-[#F4F3F0]/55 text-[#242424] border border-[#D9D7D2] focus:border-[#161513] focus:bg-[#FFFFFF] focus:outline-none transition-colors"
+                  className="w-full px-4 py-3 rounded-xl text-sm bg-[#F4F3F0]/85 text-[#242424] border border-transparent focus:border-[#C6A477] focus:ring-2 focus:ring-[#C6A477]/20 focus:bg-[#FFFFFF] focus:outline-none transition-all"
                 />
               </div>
 
@@ -286,14 +324,14 @@ export function ContactSection() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Share details about your opportunity, project, or question..."
-                  className="w-full px-4 py-3 rounded-lg text-sm bg-[#F4F3F0]/55 text-[#242424] border border-[#D9D7D2] focus:border-[#161513] focus:bg-[#FFFFFF] focus:outline-none transition-colors resize-y"
+                  className="w-full px-4 py-3 rounded-xl text-sm bg-[#F4F3F0]/85 text-[#242424] border border-transparent focus:border-[#C6A477] focus:ring-2 focus:ring-[#C6A477]/20 focus:bg-[#FFFFFF] focus:outline-none transition-all resize-y"
                 />
               </div>
 
               {status === "success" ? (
                 <p
                   role="status"
-                  className="rounded-lg p-3.5 text-xs font-medium bg-[#F4F3F0] border border-[#6E5637] text-[#161513]"
+                  className="rounded-xl p-3.5 text-xs font-medium bg-[#F4F3F0] text-[#161513]"
                 >
                   Thank you. Your message has been sent successfully.
                 </p>
@@ -302,7 +340,7 @@ export function ContactSection() {
               {status === "error" ? (
                 <p
                   role="alert"
-                  className="rounded-lg p-3.5 text-xs font-medium bg-[#F4F3F0] border border-[#49443D] text-[#161513]"
+                  className="rounded-xl p-3.5 text-xs font-medium bg-[#F4F3F0] text-[#161513]"
                 >
                   {errorMessage}
                 </p>
@@ -313,7 +351,7 @@ export function ContactSection() {
                   <button
                     type="submit"
                     disabled={status === "submitting"}
-                    className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-lg text-sm font-semibold bg-[#161513] text-[#FFFFFF] hover:bg-[#29241F] disabled:opacity-60 transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-sm font-semibold bg-[#161513] text-[#FFFFFF] hover:bg-[#29241F] hover:-translate-y-0.5 disabled:opacity-60 transition-all duration-200 cursor-pointer"
                   >
                     <Send className="w-4 h-4 text-[#C6A477]" aria-hidden="true" />
                     <span>
@@ -324,9 +362,19 @@ export function ContactSection() {
 
                 <a
                   href={mailtoHref}
-                  className={`inline-flex items-center gap-2.5 px-6 py-3.5 rounded-lg text-sm font-semibold transition-colors ${isEndpointConfigured
-                    ? "border border-[#D9D7D2] text-[#161513] hover:border-[#161513]"
-                    : "bg-[#161513] text-[#FFFFFF] hover:bg-[#29241F]"
+                  onClick={(e) => {
+                    if (!isEndpointConfigured) {
+                      if (
+                        (formRef.current && !formRef.current.reportValidity()) ||
+                        !validateTrimmedFields()
+                      ) {
+                        e.preventDefault();
+                      }
+                    }
+                  }}
+                  className={`inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full text-sm font-semibold transition-all duration-200 ${isEndpointConfigured
+                    ? "border border-[#D9D7D2] text-[#161513] hover:border-[#A88B65] hover:bg-[#F4F3F0]"
+                    : "bg-[#161513] text-[#FFFFFF] hover:bg-[#29241F] hover:-translate-y-0.5 shadow-[0_12px_28px_-12px_rgba(22,21,19,0.45)]"
                     }`}
                 >
                   <Mail className="w-4 h-4 text-[#C6A477]" aria-hidden="true" />

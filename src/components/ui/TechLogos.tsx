@@ -326,6 +326,156 @@ function GisLeafletLogo(props: IconProps) {
   );
 }
 
+function TsLogo(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <rect x="3.5" y="3.5" width="17" height="17" rx="1.5" />
+      <path d="M7 10.5h4.4" />
+      <path d="M9.2 10.5v6.5" />
+      <path d="M17.2 11.4c-.4-.6-1.1-.9-1.9-.9-1 0-1.8.6-1.8 1.4s.6 1.2 1.9 1.5c1.3.3 1.9.8 1.9 1.8 0 1-.9 1.7-2.1 1.7-1 0-1.8-.4-2.3-1" />
+    </svg>
+  );
+}
+
+function SqlLogo(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <rect x="3.5" y="4.5" width="17" height="15" rx="2" />
+      <path d="M3.5 9.5h17" />
+      <path d="M9.5 9.5v10" />
+      <path d="M14.5 9.5v10" />
+    </svg>
+  );
+}
+
+function NodeLogo(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <path d="M12 2.6 20 7.2v9.6L12 21.4l-8-4.6V7.2L12 2.6Z" />
+      <path d="M9.5 14.8V9.2l5 5.6V9.2" />
+    </svg>
+  );
+}
+
+function NextJsLogo(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M9 15.8V8.4l7.8 9.8" />
+      <path d="M15 8.4v4.5" />
+    </svg>
+  );
+}
+
+function NestJsLogo(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <path d="M5.5 17.5C5.5 10.5 9.5 5 15.8 4.2c-1.8 2.2-1.8 4.4-.3 6.2 1.8 2.1 2.8 4.4 2.5 7.1-2.2 1.9-5.3 2.5-8.5 1.8-2.2-.5-4-1.2-4-1.8Z" />
+      <path d="M9.5 13.5c1.2-.8 2.7-.6 3.7.5" />
+    </svg>
+  );
+}
+
+function PostgresLogo(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <path d="M7.5 16.5c-2.3-1-3.8-3.4-3.8-6.4C3.7 6.1 6.8 3.5 11 3.5c3.2 0 5.7 1.4 6.8 3.8 1.5.5 2.5 2 2.5 3.8 0 2.1-1.3 3.8-3 4.2" />
+      <path d="M11 10.5v7.2c0 1.6 1.1 2.8 2.5 2.8 1.2 0 2-.8 2-2.1" />
+      <circle cx="9.2" cy="8.2" r=".7" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function DesignPatternsLogo(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <rect x="3.5" y="3.5" width="7" height="7" rx="1" />
+      <rect x="13.5" y="3.5" width="7" height="7" rx="1" />
+      <rect x="3.5" y="13.5" width="7" height="7" rx="1" />
+      <path d="M17 13.5v7" />
+      <path d="M13.5 17h7" />
+    </svg>
+  );
+}
+
+function AuthLogo(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <circle cx="8.5" cy="11.5" r="4" />
+      <path d="M12.5 11.5H21" />
+      <path d="M17.5 11.5v3.2" />
+      <path d="M20.2 11.5v2.4" />
+    </svg>
+  );
+}
+
+function JwtLogo(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <path d="M12 3v18" />
+      <path d="M4.2 7.5 19.8 16.5" />
+      <path d="M19.8 7.5 4.2 16.5" />
+      <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none" />
+    </svg>
+  );
+}
+
+function TestingLogo(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <path d="M9.5 3.5h5" />
+      <path d="M10.5 3.5v5.2l-5.2 8.8A1.8 1.8 0 0 0 6.8 20h10.4a1.8 1.8 0 0 0 1.5-2.5l-5.2-8.8V3.5" />
+      <path d="m9.5 15.2 1.7 1.6 3.3-3.4" />
+    </svg>
+  );
+}
+
+function AgileLogo(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <path d="M17.5 17A7 7 0 1 1 19 10.5" />
+      <path d="M19 6.5v4h-4" />
+      <path d="M4 17h15.5" />
+      <path d="m17.5 15 2 2-2 2" />
+    </svg>
+  );
+}
+
+function DockerLogo(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <path d="M3 13.5h15.2c1.4 0 2.5-.6 3.3-1.8-.8-.6-1.8-.7-2.6-.3.2-.9-.1-1.9-.9-2.5-.8.8-1 1.9-.6 2.9H3v1.7Z" />
+      <path d="M3.5 13.5c.3 3.7 3.2 6 7.5 6 4.7 0 8.2-2.3 9.5-6" />
+      <rect x="6" y="9" width="3" height="2.6" />
+      <rect x="9.8" y="9" width="3" height="2.6" />
+      <rect x="13.6" y="9" width="3" height="2.6" />
+      <rect x="9.8" y="5.6" width="3" height="2.6" />
+    </svg>
+  );
+}
+
+function LlmLogo(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <path d="M5 6.5h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9.5L5 20.5v-3a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Z" />
+      <path d="M8 10.5h8" />
+      <path d="M8 13.8h5" />
+    </svg>
+  );
+}
+
+function MultiAgentLogo(props: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" {...props}>
+      <circle cx="6" cy="6.5" r="2.1" />
+      <circle cx="18" cy="6.5" r="2.1" />
+      <circle cx="6" cy="17.5" r="2.1" />
+      <circle cx="18" cy="17.5" r="2.1" />
+      <path d="M8.1 6.5h7.8M6 8.6v6.8M18 8.6v6.8M8.1 17.5h7.8M7.6 8.1l8.8 7.8M16.4 8.1l-8.8 7.8" />
+    </svg>
+  );
+}
+
 const logoMap: Record<string, (props: IconProps) => React.ReactNode> = {
   Java: JavaLogo,
   "Spring Boot": SpringLogo,
@@ -334,15 +484,31 @@ const logoMap: Record<string, (props: IconProps) => React.ReactNode> = {
   "REST APIs": RestApiLogo,
   "RESTful APIs": RestApiLogo,
   OOP: OopLogo,
+  "Object-Oriented Programming (OOP)": OopLogo,
+  "Design Patterns": DesignPatternsLogo,
+  "Authentication & Authorization": AuthLogo,
+  "JWT Authentication": JwtLogo,
+  "Unit & Integration Testing": TestingLogo,
+  "Agile Development": AgileLogo,
   React: ReactLogo,
+  "React.js": ReactLogo,
+  "React Native": ReactLogo,
+  "Node.js": NodeLogo,
+  "Next.js": NextJsLogo,
+  NestJS: NestJsLogo,
   HTML: HtmlLogo,
   CSS: CssLogo,
   JavaScript: JsLogo,
+  TypeScript: TsLogo,
+  SQL: SqlLogo,
   "Tailwind CSS": TailwindLogo,
   "Frontend-backend integration": RestApiLogo,
+  "Frontend–Backend Integration": RestApiLogo,
   MySQL: MySqlLogo,
+  PostgreSQL: PostgresLogo,
   Git: GitLogo,
   GitHub: GitHubLogo,
+  Docker: DockerLogo,
   Maven: MavenLogo,
   Swagger: SwaggerLogo,
   Postman: PostmanLogo,
@@ -351,10 +517,15 @@ const logoMap: Record<string, (props: IconProps) => React.ReactNode> = {
   "Spring Security": SpringSecurityLogo,
   Microservices: MicroservicesLogo,
   "Artificial Intelligence": AiLogo,
+  "Artificial Intelligence (AI)": AiLogo,
   "Machine Learning": MlLogo,
+  "Machine Learning (ML)": MlLogo,
+  "Large Language Models (LLMs)": LlmLogo,
   "Agentic AI": AgenticAiLogo,
+  "Multi-Agent Systems": MultiAgentLogo,
   PHP: PhpLogo,
   IoT: IotLogo,
+  "Internet of Things (IoT)": IotLogo,
   "IoT project experience": IotLogo,
   "ESP32 / ESP8266": EspChipLogo,
   "Embedded C/C++": EmbeddedCppLogo,

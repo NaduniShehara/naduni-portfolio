@@ -17,7 +17,7 @@ export default function NotFound() {
         </p>
         <Link
           href="/"
-          className="mt-8 inline-flex items-center gap-2 px-6 py-3.5 rounded-lg text-sm font-semibold bg-[#C6A477] text-[#161513] hover:bg-[#FFFFFF] transition-colors"
+          className="mt-8 inline-flex items-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold bg-[#C6A477] text-[#161513] hover:bg-[#FFFFFF] transition-colors"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           <span>Return Home</span>

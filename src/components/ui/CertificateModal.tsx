@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import Image from "next/image";
 import { ExternalLink, FileDown, X } from "lucide-react";
+import { useModalDialog } from "@/hooks/useModalDialog";
 
 export interface CertificateModalItem {
   title: string;
@@ -22,30 +23,15 @@ interface CertificateModalProps {
 }
 
 export function CertificateModal({ item, onClose }: CertificateModalProps) {
+  const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
-  const previousFocusRef = useRef<HTMLElement | null>(null);
 
-  useEffect(() => {
-    if (!item) return;
-
-    previousFocusRef.current = document.activeElement as HTMLElement | null;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    closeButtonRef.current?.focus();
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        onClose();
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => {
-      window.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = prevOverflow;
-      previousFocusRef.current?.focus();
-    };
-  }, [item, onClose]);
+  useModalDialog({
+    isOpen: Boolean(item),
+    onClose,
+    dialogRef,
+    initialFocusRef: closeButtonRef,
+  });
 
   if (!item) return null;
 
@@ -61,7 +47,10 @@ export function CertificateModal({ item, onClose }: CertificateModalProps) {
         }
       }}
     >
-      <div className="relative w-full max-w-4xl max-h-[92vh] rounded-2xl flex flex-col bg-[#F4F3F0] border border-[#A88B65]/45 shadow-2xl overflow-hidden">
+      <div
+        ref={dialogRef}
+        className="relative w-full max-w-4xl max-h-[92vh] rounded-2xl flex flex-col bg-[#F4F3F0] border border-[#A88B65]/45 shadow-2xl overflow-hidden"
+      >
         <div className="flex items-start justify-between gap-4 px-5 sm:px-6 py-4 bg-[#161513] text-[#FFFFFF] border-b border-[#A88B65]/25">
           <div>
             {item.credentialType ? (
@@ -113,7 +102,7 @@ export function CertificateModal({ item, onClose }: CertificateModalProps) {
                 href={item.verificationUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[11px] uppercase tracking-[0.18em] font-semibold bg-[#161513] text-[#FFFFFF] hover:bg-[#29241F] transition-colors"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[13px] font-semibold bg-[#161513] text-[#FFFFFF] hover:bg-[#29241F] hover:text-[#C6A477] transition-colors"
               >
                 <span>Verify Credential</span>
                 <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -123,7 +112,7 @@ export function CertificateModal({ item, onClose }: CertificateModalProps) {
               href={item.documentPath}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[11px] uppercase tracking-[0.18em] font-semibold border border-[#161513]/25 text-[#161513] hover:border-[#161513] transition-colors"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-[13px] font-semibold border border-[#161513]/25 text-[#161513] hover:border-[#161513] hover:bg-[#F4F3F0] transition-colors"
             >
               <FileDown className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{item.isPdf ? "Open Original PDF" : "Open Full Image"}</span>

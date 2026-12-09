@@ -37,14 +37,14 @@ export interface ProfileData {
 
 export interface SkillEntry {
   name: string;
-  descriptor?: string;
+  /** Set to false to hide a skill while keeping it in the master data source */
+  enabled?: boolean;
 }
 
 export interface SkillGroup {
   id: string;
   category: string;
-  subtitle: string;
-  featured?: boolean;
+  subtitle?: string;
   items: SkillEntry[];
 }
 

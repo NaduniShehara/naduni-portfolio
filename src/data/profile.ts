@@ -20,11 +20,12 @@ export const profileData: ProfileData = {
   portraitPath: "/images/profile/nadu.jpeg",
   portraitAlt:
     "Portrait of N.S Jayathilake, Software Developer and Computer Science and Technology undergraduate",
-  aboutTitle: "A little about me.",
+  aboutTitle: "About me.",
   aboutParagraphs: [
-    "I am a Computer Science and Technology undergraduate at Uva Wellassa University of Sri Lanka with a strong foundation in Java, Spring Boot, backend engineering, and full-stack web development.",
-    "Through independent and collaborative university projects, I have engineered RESTful APIs, relational database schemas, role-based applications, AI-assisted workflows, and IoT prototypes designed around practical user needs.",
-    "Alongside engineering work, I serve as Webmaster for IEEE Women in Engineering while expanding my skills in Python, Angular, and multi-agent AI research.",
+    "I am a Computer Science and Technology undergraduate at Uva Wellassa University of Sri Lanka, with a strong foundation in Java, Spring Boot, backend engineering, and full-stack software development.",
+    "Through independent and collaborative projects, I have gained hands-on experience in developing RESTful APIs, designing relational databases, implementing secure authentication, and building reliable, user-focused applications.",
+    "Beyond software development, I am passionate about artificial intelligence, emerging technologies, and multi-agent AI research. I also serve as Webmaster for IEEE Women in Engineering, strengthening my leadership, collaboration, and technical skills.",
+    "I am committed to continuous learning, solving real-world problems, and building meaningful software solutions.",
   ],
   social: {
     email: "nadunijayathilake30@gmail.com",
