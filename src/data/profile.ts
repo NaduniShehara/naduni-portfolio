@@ -2,7 +2,7 @@ import type { ProfileData } from "@/types/portfolio";
 
 export const profileData: ProfileData = {
   monogram: "NJ.",
-  displayName: "N.S Jayathilake",
+  displayName: "Naduni Jayathilake",
   title: "Software Developer",
   supportingIdentity: "Full-Stack Engineering & Backend Architecture",
   academicIdentity: "Computer Science and Technology Undergraduate",
@@ -19,7 +19,7 @@ export const profileData: ProfileData = {
   ],
   portraitPath: "/images/profile/nadu.jpeg",
   portraitAlt:
-    "Portrait of N.S Jayathilake, Software Developer and Computer Science and Technology undergraduate",
+    "Portrait of Naduni Jayathilake, Software Developer and Computer Science and Technology undergraduate",
   aboutTitle: "About me.",
   aboutParagraphs: [
     "I am a Computer Science and Technology undergraduate at Uva Wellassa University of Sri Lanka, with a strong foundation in Java, Spring Boot, backend engineering, and full-stack software development.",

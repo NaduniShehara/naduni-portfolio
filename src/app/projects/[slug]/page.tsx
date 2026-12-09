@@ -47,7 +47,7 @@ export async function generateMetadata({
     title: project.name,
     description: project.shortDescription,
     openGraph: {
-      title: `${project.title} | N.S Jayathilake`,
+      title: `${project.title} | Naduni Jayathilake`,
       description: project.shortDescription,
       images: [
         {

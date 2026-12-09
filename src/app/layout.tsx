@@ -29,13 +29,13 @@ const siteUrl =
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "N.S Jayathilake | Software Developer",
-    template: "%s | N.S Jayathilake",
+    default: "Naduni Jayathilake | Software Developer",
+    template: "%s | Naduni Jayathilake",
   },
   description:
-    "Portfolio of N.S Jayathilake, a Computer Science and Technology undergraduate and Software Developer building reliable, user-focused digital solutions across backend engineering, full-stack development, and emerging technologies.",
+    "Portfolio of Naduni Jayathilake, a Computer Science and Technology undergraduate and Software Developer building reliable, user-focused digital solutions across backend engineering, full-stack development, and emerging technologies.",
   keywords: [
-    "N.S Jayathilake",
+    "Naduni Jayathilake",
     "Software Developer",
     "Full-Stack Development",
     "Java",
@@ -49,10 +49,10 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    title: "N.S Jayathilake | Software Developer",
+    title: "Naduni Jayathilake | Software Developer",
     description:
-      "Portfolio of N.S Jayathilake, a Computer Science and Technology undergraduate and Software Developer focused on reliable, user-focused digital solutions.",
-    siteName: "N.S Jayathilake Portfolio",
+      "Portfolio of Naduni Jayathilake, a Computer Science and Technology undergraduate and Software Developer focused on reliable, user-focused digital solutions.",
+    siteName: "Naduni Jayathilake Portfolio",
     images: [
       {
         url: profileData.portraitPath,
@@ -64,7 +64,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "N.S Jayathilake | Software Developer",
+    title: "Naduni Jayathilake | Software Developer",
     description:
       "Computer Science and Technology undergraduate and Software Developer building reliable, user-focused software solutions.",
     images: [profileData.portraitPath],

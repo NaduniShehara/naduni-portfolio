@@ -81,7 +81,7 @@ export function Navbar({ cv }: { cv: CvAvailability }) {
         <Link
           href="/#home"
           className="font-display text-2xl font-bold tracking-[-0.03em] text-[#FFFFFF] hover:text-[#C6A477] transition-colors duration-200"
-          aria-label="N.S Jayathilake — Home"
+          aria-label="Naduni Jayathilake — Home"
         >
           {profileData.monogram}
         </Link>

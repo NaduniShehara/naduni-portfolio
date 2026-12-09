@@ -72,7 +72,7 @@ export function Footer() {
           <div className="flex items-center gap-2.5">
             <a
               href={`mailto:${profileData.social.email}`}
-              aria-label="Send email to N.S Jayathilake"
+              aria-label="Send email to Naduni Jayathilake"
               className="inline-flex items-center justify-center w-9 h-9 rounded-full text-[#E8E6E1] hover:bg-[#29241F] hover:text-[#C6A477] transition-colors duration-200"
             >
               <Mail className="w-4 h-4" aria-hidden="true" />

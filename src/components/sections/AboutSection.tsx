@@ -141,7 +141,7 @@ export function AboutSection({ cv }: { cv: CvAvailability }) {
                 </a>
                 <a
                   href={`mailto:${profileData.social.email}`}
-                  aria-label="Email N.S Jayathilake"
+                  aria-label="Email Naduni Jayathilake"
                   className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#F4F3F0] text-[#161513] hover:bg-[#161513] hover:text-[#FFFFFF] transition-colors duration-200"
                 >
                   <Mail className="w-4 h-4" aria-hidden="true" />
